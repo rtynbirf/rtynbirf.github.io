@@ -8,7 +8,7 @@ name: agent-readiness
 on:
   schedule:
     # воскресенье 07:00 UTC — еженедельный аудит агент-читаемости
-    - cron: '0 7 * * 0'
+    - cron: "45 5 * * *" * * 0'
   workflow_dispatch:
 
 permissions:
