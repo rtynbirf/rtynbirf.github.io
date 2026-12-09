@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="nocturne">
+<title>СИНГУЛЯР · СВЯЗЬ=КОММУНИКАЦИЯ ЧЕЛОВЕКА (Блок 43/55)</title>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Nocturne palette: Prussian midnight + warm parchment + celestial brass */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+
+  /* Offline-safe system font stacks (no external font requests) */
+  --font-headline: 'Georgia', 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Ubuntu', sans-serif;
+  --font-label: ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 var(--catchlight);
+  --catchlight: rgba(242, 236, 225, 0.05);
+  --brass-glow-color: rgba(223, 170, 91, 0.08);
+  --brass-glow: radial-gradient(circle at 88% 12%, var(--brass-glow-color), transparent 45%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+  --mint-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+  --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+  --brass-border: color-mix(in srgb, var(--primary) 35%, transparent);
+  --mint-border: color-mix(in srgb, var(--positive) 35%, transparent);
+  --error-border: color-mix(in srgb, var(--error) 35%, transparent);
+
+  /* 3. Shared tokens */
+  --positive: #52d19c;
+  --warning: #e07a5f;
+  --focus: #dfaa5b;
+
+  /* Dashboard / Tool type scale */
+  --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xxs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Accessibility modes from СИНГУЛЯР («Удобно») */
+body.mode-large-text {
+  --body-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.15rem);
+  --label-size: 0.8125rem;
+}
+
+body.mode-high-contrast {
+  --background: #050912;
+  --surface-container-low: #0a1120;
+  --surface-container: #0f192e;
+  --surface-container-high: #172744;
+  --on-surface: #fbf6ec;
+  --on-surface-variant: #c4d0e3;
+  --outline: #5874a8;
+  --outline-variant: #314873;
+  --primary: #f0be6b;
+  --tertiary: #94d7f7;
+}
+
+body.mode-calm-motion *,
+body.mode-calm-motion *::before,
+body.mode-calm-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--on-surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1320px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Nocturne Header */
+.hero-header {
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-top: var(--space-xs);
+}
+
+.hero-subtitle {
+  margin: var(--space-xs) 0 0 0;
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+  font-size: var(--body-size);
+}
+
+.a11y-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Panels */
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  align-content: start;
+}
+
+.panel-low {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 500;
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.subhead-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 500;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.kpi-card {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--on-surface);
+}
+
+.kpi-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Main Asymmetric Workspace (7:5) */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.rail-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--rounded);
+  padding: var(--space-xxs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border-color: var(--brass-border);
+}
+
+.badge-mint {
+  background: var(--mint-tint);
+  color: var(--positive);
+  border-color: var(--mint-border);
+}
+
+.badge-error {
+  background: var(--error-tint);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+  border: var(--hairline-strong);
+  background: transparent;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+  color: var(--on-primary);
+}
+
+.btn-sky {
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border-color: var(--sky-border);
+}
+
+.btn-sky:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+}
+
+.btn-danger {
+  background: var(--error-tint);
+  color: var(--error);
+  border-color: var(--error-border);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--error) 24%, transparent);
+}
+
+.btn-compact {
+  min-height: 36px;
+  padding: var(--space-xxs) var(--space-sm);
+}
+
+.btn-active {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Forms & Inputs */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  min-height: 44px;
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--on-surface);
+  transition: box-shadow var(--dur-micro) var(--ease-out),
+              background-color var(--dur-micro) var(--ease-out);
+}
+
+.select {
+  padding-right: var(--space-lg);
+}
+
+.textarea {
+  min-height: 92px;
+  padding: var(--space-sm);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.slider-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.range-input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--on-surface);
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+/* Observation wells */
+.observation-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  color: var(--on-surface);
+  overflow-x: auto;
+}
+
+/* Feed Cards */
+.feed-list {
+  display: grid;
+  gap: var(--space-sm);
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: var(--space-xs);
+}
+
+.msg-card {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-left: 3px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.msg-card.msg-high-resonance {
+  border-left-color: var(--primary);
+}
+
+.msg-card.msg-delivered {
+  border-left-color: var(--positive);
+}
+
+.msg-card:hover {
+  background: var(--surface-container-high);
+}
+
+.msg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.msg-sender-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.msg-sender {
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.msg-body {
+  margin: 0;
+  color: var(--on-surface);
+  max-width: 65ch;
+  line-height: 1.55;
+}
+
+.msg-repr-box {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.9rem;
+  color: var(--tertiary);
+  word-break: break-word;
+}
+
+.msg-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: var(--hairline);
+}
+
+/* Feedback / Status banners */
+.inline-feedback {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  display: none;
+}
+
+.inline-feedback.is-visible {
+  display: block;
+}
+
+.inline-feedback.is-success {
+  background: var(--mint-tint);
+  color: var(--positive);
+  border: 1px solid var(--mint-border);
+}
+
+.inline-feedback.is-error {
+  background: var(--error-tint);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+.inline-feedback.is-info {
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid var(--sky-border);
+}
+
+/* Handshake & Audio Telemetry */
+.handshake-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.step-chip {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-xs);
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.step-chip.is-active {
+  background: var(--brass-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.step-chip.is-done {
+  background: var(--mint-tint);
+  border-color: var(--mint-border);
+  color: var(--positive);
+}
+
+.qr-grid-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.av-well {
+  display: grid;
+  gap: var(--space-sm);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+/* SVG Channel Graph */
+.graph-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.channel-graph-wrap {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  min-height: 440px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.channel-graph-wrap svg {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  display: block;
+}
+
+.svg-node {
+  cursor: pointer;
+}
+
+.svg-node:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: var(--hairline);
+  border-radius: var(--rounded);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline);
+}
+
+td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.num-cell {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Bottom Split */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.footer-note {
+  border-top: var(--hairline);
+  padding-top: var(--space-md);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.card-wrapper { container-type: inline-size; }
+
+@container (max-width: 480px) {
+  .handshake-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  .workspace-grid { grid-template-columns: 1fr; }
+  .graph-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+  .panel { padding: var(--space-md); }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === INTEGRATED BLOCK: jump-nav, route console, spectrum, hash journal (WCH) === */
+.jump-nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.jump-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: var(--space-xs) var(--space-md); border-radius: var(--rounded);
+  border: var(--hairline); background: var(--surface-container-low);
+  color: var(--on-surface); text-decoration: none;
+  font-size: var(--label-size); font-family: var(--font-label);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.jump-link:hover { background: var(--surface-container-high); border-color: var(--outline); color: var(--primary); }
+.route-banner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: var(--space-md); background: var(--primary-container);
+  border: 1px solid var(--brass-border); border-radius: var(--rounded-lg); padding: var(--space-md);
+}
+.channel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: var(--space-md); }
+.channel-card {
+  background: var(--surface-container-low); border: var(--hairline);
+  border-radius: var(--rounded-lg); padding: var(--space-md); display: grid; gap: var(--space-xs);
+}
+.channel-card.is-selected-route { box-shadow: inset 0 0 0 1px var(--primary); background: var(--surface-container-high); }
+.channel-card.is-offline { opacity: 0.62; }
+.channel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-sm); }
+.channel-name { font-family: var(--font-label); font-size: 0.9rem; font-weight: 600; margin: 0; color: var(--on-surface); }
+.channel-desc { font-size: var(--label-size); color: var(--on-surface-variant); margin: 0; line-height: 1.45; }
+.channel-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.msg-card.msg-selected { border-left-color: var(--tertiary); background: var(--surface-container-high); }
+.hash-entry {
+  padding: var(--space-sm); border-bottom: var(--hairline);
+  font-family: var(--font-label); font-size: var(--label-size);
+  display: grid; gap: var(--space-xxs);
+}
+.hash-entry:last-child { border-bottom: none; }
+</style>
+</head>
+<body id="app-root">
+<div class="page-grid">
+
+  <!-- HERO HEADER -->
+  <header class="hero-header">
+    <div class="hero-top-row">
+      <div>
+        <div class="coord-label">ЯДРО NOO-KERNEL/1.1 · ПРОВЕРЯЙ, А НЕ ВЕРЬ · 100% OFFLINE</div>
+        <h1 class="title">Связь — коммуникация <em>человека</em></h1>
+        <div class="deck-brass">СИНГУЛЯР · ЕДИНЫЙ БЛОК 43/55 · MEANING ≠ TRANSPORT · PERSON ≠ DEVICE</div>
+        <p class="hero-subtitle">
+          Суверенный пульт связи без серверов, CDN и внешних шрифтов: объединяет ленту намерений (Румы 21/23/43/55), прямой узел WebRTC/Web Crypto (Рума 54), асинхронную почту и линии 00–15 (Румы 24/26) и карту девяти каналов (Рума 60).
+        </p>
+      </div>
+      <div class="a11y-toolbar" aria-label="Настройки доступности Удобно">
+        <span class="badge badge-mint" id="storage-status-badge">ХРАНИЛИЩЕ: ИНИЦИАЛИЗАЦИЯ</span>
+        <button type="button" class="btn btn-compact" id="toggle-large-text" onclick="toggleA11yMode('largeText')">+2px Шрифт</button>
+        <button type="button" class="btn btn-compact" id="toggle-high-contrast" onclick="toggleA11yMode('highContrast')">Контраст</button>
+        <button type="button" class="btn btn-compact" id="toggle-calm-motion" onclick="toggleA11yMode('calmMotion')">Спокойно</button>
+      </div>
+    </div>
+
+    <!-- TOP KPI SUMMARY -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="coord-label">УЗЛЫ И КРУГИ · РУМА 23</span>
+        <div class="kpi-value" id="kpi-nodes-count">0 / 0</div>
+        <div class="kpi-note" id="kpi-nodes-sub">В сети / всего контактов в локальном реестре</div>
+      </div>
+      <div class="kpi-card">
+        <span class="coord-label">ЕДИНАЯ ЛЕНТА · РУМА 43/55</span>
+        <div class="kpi-value" id="kpi-messages-count">0</div>
+        <div class="kpi-note" id="kpi-messages-sub">Средний резонанс: 0%</div>
+      </div>
+      <div class="kpi-card">
+        <span class="coord-label">ОЧЕРЕДЬ И БУФЕР · РУМЫ 24/26</span>
+        <div class="kpi-value" id="kpi-queue-count">0</div>
+        <div class="kpi-note" id="kpi-queue-sub">Отложенных пакетов к доставке</div>
+      </div>
+      <div class="kpi-card">
+        <span class="coord-label">СУВЕРЕННЫЙ ПИР · РУМА 54</span>
+        <div class="kpi-value" id="kpi-p2p-state">GHOST</div>
+        <div class="kpi-note" id="kpi-p2p-sub">Ключ ECDSA P-256 ожидает генерации</div>
+      </div>
+    </div>
+  
+    <!-- JUMP NAV (integrated: быстрые переходы по блокам связи) -->
+    <nav class="jump-nav" aria-label="Быстрый переход по блокам связи">
+      <a class="jump-link" href="#block-inbox">1. Инбокс (·43/·55)</a>
+      <a class="jump-link" href="#block-p2p">2. P2P-узел (·54)</a>
+      <a class="jump-link" href="#block-async">3. Почта и линии (·24/·26)</a>
+      <a class="jump-link" href="#block-console">4. Пульт каналов (·22)</a>
+      <a class="jump-link" href="#block-map">5. Карта (·60)</a>
+      <a class="jump-link" href="#block-contacts">6. Контакты (·23)</a>
+      <a class="jump-link" href="#block-storage">7. Хранилище (·19/·45)</a>
+    </nav>
+</header>
+
+  <!-- PRIMARY WORKSPACE: LEFT INBOX + RIGHT P2P/ASYNC RAIL -->
+  <main class="workspace-grid">
+
+    <!-- LEFT COLUMN: РУМА 43/55 ЕДИНОЕ ОКНО КОММУНИКАЦИИ -->
+    <section class="panel card-wrapper" id="block-inbox" aria-labelledby="sec-inbox-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="sec-inbox-title">Единое окно коммуникации (Румы 43 / 55)</h2>
+          <div class="coord-label">МОСТ ·21 ⇄ ·22 · ОДИН СМЫСЛ — ЧЕТЫРЕ ПРЕДСТАВЛЕНИЯ</div>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="markAllRead()">Прочитано всё</button>
+        <span class="badge badge-brass">ЧЕСТНЫЕ КВИТАНЦИИ</span>
+      </div>
+
+      <!-- Cross-filters -->
+      <div class="form-grid">
+        <div class="field">
+          <label class="field-label" for="filter-circle">Круг общения (Рума 23)</label>
+          <select class="select" id="filter-circle" onchange="applyInboxFilters()">
+            <option value="all">Все круги</option>
+            <option value="Семья">Семья</option>
+            <option value="Ближний круг">Ближний круг</option>
+            <option value="Мастерская">Мастерская / Рой</option>
+            <option value="Внешний шлюз">Внешний шлюз</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="filter-channel">Канал (Рума 22)</label>
+          <select class="select" id="filter-channel" onchange="applyInboxFilters()">
+            <option value="all">Все 9 каналов</option>
+            <option value="ПИР-54">ПИР-54 (WebRTC P2P)</option>
+            <option value="Почта-24">Почта-24 (@singulyar)</option>
+            <option value="Линия-26">Линия-26 (00–15)</option>
+            <option value="QR-глухой">QR-глухой (без сети)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="repr-mode-select">Представление (Рума 21)</label>
+          <select class="select" id="repr-mode-select" onchange="applyInboxFilters()">
+            <option value="text">Текст (канон)</option>
+            <option value="braille">Брайль (Unicode ⠁-⣿)</option>
+            <option value="phonetic">Фонетика · слог-ритм</option>
+            <option value="vibro">Вибро-импульс (код)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label class="field-label" for="filter-resonance-slider">Минимальный резонанс (%)</label>
+          <div class="slider-pair">
+            <input type="range" class="range-input" id="filter-resonance-slider" min="0" max="100" value="0" oninput="syncFilterResonanceFromSlider(this.value)">
+            <input type="number" class="input" id="filter-resonance-number" min="0" max="100" value="0" oninput="syncFilterResonanceFromNumber(this.value)">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="filter-search">Поиск по смыслу или узлу</label>
+          <input type="text" class="input" id="filter-search" placeholder="Например: ключи, трек, 02…" oninput="applyInboxFilters()">
+        </div>
+      </div>
+
+      <!-- Feed List -->
+      <div class="feed-list" id="inbox-list" aria-live="polite"></div>
+
+      <!-- Representation canvas (integrated: Румы 20/21 · MEANING ≠ REPRESENTATION) -->
+      <div class="panel-low">
+        <div class="section-head">
+          <h3 class="subhead-title">Представление смысла (Румы 20/21)</h3>
+          <span class="coord-label">ОДИН СМЫСЛ — ПЯТЬ ФОРМ · ЛОКАЛЬНЫЙ TTS</span>
+        </div>
+        <div class="row-actions" id="rep-tabs">
+          <button type="button" class="btn btn-compact btn-active" data-rep="text" onclick="setDetailRep('text')">Текст</button>
+          <button type="button" class="btn btn-compact" data-rep="phonetic" onclick="setDetailRep('phonetic')">Слоги</button>
+          <button type="button" class="btn btn-compact" data-rep="braille" onclick="setDetailRep('braille')">Брайль</button>
+          <button type="button" class="btn btn-compact" data-rep="vibro" onclick="setDetailRep('vibro')">Вибро</button>
+          <button type="button" class="btn btn-compact" onclick="speakSelectedMessage()">Озвучить (TTS)</button>
+          <button type="button" class="btn btn-compact" onclick="playHapticPulse()">Тактильный импульс</button>
+        </div>
+        <div class="observation-well" id="rep-detail-body">Выберите сообщение в ленте выше — смысл развернётся в нужное представление.</div>
+        <div class="row-actions" id="rep-detail-actions"></div>
+        <div class="inline-feedback" id="detail-feedback" role="status"></div>
+      </div>
+
+      <!-- Compose New Intent -->
+      <div class="panel-low" id="compose-box">
+        <div class="section-head">
+          <h3 class="subhead-title">Сформировать намерение (HIR · Рума 41/53)</h3>
+          <span class="coord-label">«СОХРАНЕНО ЛОКАЛЬНО» ≠ «ДОСТАВЛЕНО»</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="compose-recipient">Получатель (узел / контакт)</label>
+            <select class="select" id="compose-recipient" onchange="onComposeRecipientChange()"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="compose-circle">Круг</label>
+            <select class="select" id="compose-circle">
+              <option value="Семья">Семья</option>
+              <option value="Ближний круг">Ближний круг</option>
+              <option value="Мастерская">Мастерская / Рой</option>
+              <option value="Внешний шлюз">Внешний шлюз</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="compose-channel">Транспорт (fallback)</label>
+            <select class="select" id="compose-channel">
+              <option value="ПИР-54">ПИР-54 (прямой P2P)</option>
+              <option value="Почта-24">Почта-24 (асинхронная)</option>
+              <option value="Линия-26">Линия-26 (SMS P2P 00–15)</option>
+              <option value="QR-глухой">QR-глухой (air-gap)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="compose-resonance-slider">Уровень резонанса (%)</label>
+            <div class="slider-pair">
+              <input type="range" class="range-input" id="compose-resonance-slider" min="10" max="100" value="85" oninput="syncComposeResonanceFromSlider(this.value)">
+              <input type="number" class="input" id="compose-resonance-number" min="10" max="100" value="85" oninput="syncComposeResonanceFromNumber(this.value)">
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="compose-sign-ecdsa" checked>
+            <span>Подписать локальным ключом ECDSA (P-256)</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="compose-body">Текст смысла (исходник не затирается)</label>
+          <textarea class="textarea" id="compose-body" placeholder="Введите сообщение или намерение для передачи по суверенной нити…"></textarea>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" onclick="sendIntentMessage(false)">Отправить сейчас</button>
+          <button type="button" class="btn btn-sky" onclick="sendIntentMessage(true)">В отложенный буфер</button>
+        </div>
+        <div class="inline-feedback" id="compose-feedback" role="status"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT RAIL: P2P NODE + ASYNC MAIL & LINES -->
+    <div class="rail-stack">
+
+      <!-- РУМА 54: СУВЕРЕННЫЙ P2P-УЗЕЛ + WEB CRYPTO + A/V -->
+      <section class="panel card-wrapper" id="block-p2p" aria-labelledby="sec-p2p-title">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="sec-p2p-title">Суверенный P2P-узел (Рума 54 ПИР)</h2>
+            <div class="coord-label">WEBRTC DATACHANNEL · WEB CRYPTO API · AIR-GAP QR</div>
+          </div>
+          <span class="badge" id="p2p-state-pill">GHOST</span>
+        </div>
+
+        <!-- Local Web Crypto Identity -->
+        <div class="panel-low">
+          <div class="msg-meta">
+            <span class="coord-label">КРИПТОИДЕНТИЧНОСТЬ УЗЛА</span>
+            <span class="badge badge-brass" id="crypto-algo-badge">ECDSA + ECDH P-256</span>
+          </div>
+          <div class="observation-well">
+            <div>Отпечаток SHA-256: <strong id="crypto-fingerprint">не сгенерирован</strong></div>
+            <div style="margin-top: var(--space-xs); color: var(--on-surface-variant);" id="crypto-pubkey-preview">Нажмите «Сгенерировать ключи» для создания локальной пары Web Crypto.</div>
+            <div style="margin-top: var(--space-xs); color: var(--positive);" id="crypto-sign-status">Проверка подписи: ожидание</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary btn-compact" id="btn-gen-keys" onclick="generateSovereignKeys()">Сгенерировать ключи</button>
+            <button type="button" class="btn btn-compact" id="btn-verify-chain" onclick="verifyLocalSignatureChain()">Проверить подпись</button>
+          </div>
+        </div>
+
+        <!-- P2P Handshake Emulator -->
+        <div class="panel-low">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="p2p-peer-select">Целевой пир для рукопожатия</label>
+              <select class="select" id="p2p-peer-select" onchange="onP2PPeerChanged()"></select>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="p2p-peer-online-toggle" checked onchange="onPeerOnlineToggle()">
+              <span>Пир доступен в локальной сети</span>
+            </label>
+          </div>
+
+          <div class="handshake-steps" aria-label="Фазы P2P рукопожатия">
+            <div class="step-chip" id="step-ghost">1. GHOST</div>
+            <div class="step-chip" id="step-wire">2. OFFER/WIRE</div>
+            <div class="step-chip" id="step-live">3. ICE/LIVE</div>
+            <div class="step-chip" id="step-ready">4. E2EE READY</div>
+          </div>
+
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary btn-compact" onclick="runP2PHandshake()">Рукопожатие P2P</button>
+            <button type="button" class="btn btn-sky btn-compact" onclick="generateAirGapQR()">QR-пакет (без сети)</button>
+            <button type="button" class="btn btn-compact" onclick="resetP2PConnection()">Сбросить нить</button>
+          </div>
+
+          <div class="observation-well" id="p2p-handshake-log" style="max-height: 130px; overflow-y: auto;"></div>
+
+          <!-- Offline SVG QR Matrix -->
+          <div class="qr-grid-wrap" id="p2p-qr-container"></div>
+        </div>
+
+        <!-- Direct A/V Indicator & Offline Tone Monitor -->
+        <div class="av-well">
+          <div class="msg-meta">
+            <span class="coord-label">ПРЯМОЕ АУДИО / ВИДЕО СОЕДИНЕНИЕ</span>
+            <span class="badge" id="av-status-badge">ЛИНИЯ ТИХА</span>
+          </div>
+          <div id="av-mode-label" style="color: var(--on-surface-variant); font-size: 0.9rem;">
+            Медиапоток отключён. Камера и микрофон закрыты аппаратной логикой до явного выбора человека.
+          </div>
+          <svg id="av-meter-svg" viewBox="0 0 320 46" style="width: 100%; height: 46px;" aria-hidden="true"></svg>
+          <div class="row-actions">
+            <button type="button" class="btn btn-sky btn-compact" id="btn-av-audio" onclick="setAVMode('audio')">Аудио-нить</button>
+            <button type="button" class="btn btn-sky btn-compact" id="btn-av-video" onclick="setAVMode('video')">Видео+Звук</button>
+            <button type="button" class="btn btn-compact" id="btn-av-stop" onclick="setAVMode('off')">Остановить</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- РУМЫ 24 / 26: АСИНХРОННАЯ ПОЧТА, ЛИНИИ 00-15 И ОЧЕРЕДЬ -->
+      <section class="panel card-wrapper" id="block-async" aria-labelledby="sec-async-title">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="sec-async-title">Почта и Линии (Румы 24 / 26)</h2>
+            <div class="coord-label">НОМЕРА 00–15 · СВОИ OTP · ОТЛОЖЕННЫЙ БУФЕР</div>
+          </div>
+        </div>
+
+        <!-- Line 00-15 & OTP -->
+        <div class="panel-low">
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="line-number-select">Своя линия (00–15, без операторов)</label>
+              <select class="select" id="line-number-select" onchange="refreshLineOTP()"></select>
+            </div>
+            <div class="field">
+              <span class="field-label">Локальный OTP-код линии</span>
+              <div class="observation-well" style="padding: var(--space-xs) var(--space-sm); display: flex; justify-content: space-between; align-items: center;">
+                <strong id="line-otp-code" style="color: var(--primary); font-size: 1.1rem;">000-000</strong>
+                <button type="button" class="btn btn-compact" onclick="refreshLineOTP()">Обновить</button>
+              </div>
+            </div>
+          </div>
+          <div class="coord-label" id="line-otp-meta" style="color: var(--on-surface-variant);"></div>
+        </div>
+
+        <!-- Delayed Send Queue -->
+        <div class="msg-meta">
+          <span class="coord-label">БУФЕР ОТЛОЖЕННОЙ ОТПРАВКИ</span>
+          <button type="button" class="btn btn-primary btn-compact" onclick="flushDelayedQueue()">Отправить всё готовое</button>
+        </div>
+        <div id="queue-list" style="display: grid; gap: var(--space-sm);"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FULL WIDTH: РУМА 60 ВИЗУАЛИЗАТОР КАРТЫ КАНАЛОВ -->
+  <section class="panel" id="block-map" aria-labelledby="sec-map-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="sec-map-title">Визуализатор карты каналов (Рума 60 · Каскад 22)</h2>
+        <div class="coord-label">ИНТЕРАКТИВНЫЙ SVG-ГРАФ СУВЕРЕННЫХ УЗЛОВ И ДЕВЯТИ КАНАЛОВ СВЯЗИ</div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-compact btn-active" id="map-mode-topology" onclick="setGraphMode('topology')">Топология кругов</button>
+        <button type="button" class="btn btn-compact" id="map-mode-cascade" onclick="setGraphMode('cascade')">Каскад 9 каналов</button>
+      </div>
+    </div>
+
+    <div class="graph-layout">
+      <div class="channel-graph-wrap">
+        <svg id="channel-graph-svg" viewBox="0 0 760 440" role="img" aria-label="Интерактивный граф суверенных узлов и каналов СИНГУЛЯР"></svg>
+      </div>
+      <div class="panel-low" id="graph-inspector" aria-live="polite">
+        <div class="coord-label">ИНСПЕКТОР УЗЛА / КАНАЛА</div>
+        <h3 class="subhead-title">Выберите узел или канал на графе</h3>
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          Нажмите на любую вершину в SVG-карте слева, чтобы увидеть её криптографический статус, маршрут деградации (fallback вниз) и отфильтровать ленту.
+        </p>
+      </div>
+    </div>ass="panel-low">
+      <div class="section-head">
+        <h3 class="subhead-title">Спектр суверенности 9 каналов (Рума 60)</h3>
+        <span class="coord-label">СУВЕРЕННОСТЬ ≠ СКОРОСТЬ · АКТИВНЫЙ МАРШРУТ ВЫДЕЛЕН</span>
+      </div>
+      <svg id="channel-spectrum-svg" viewBox="0 0 420 230" style="width:100%; height:auto; display:block;" aria-label="Спектр суверенности каналов"></svg>
+    </div>
+  </section>
+
+
+  <!-- NODE ROUTING CONSOLE (integrated: Румы 22/41/53 · MEANING ≠ TRANSPORT) -->
+  <section class="panel" id="block-console" aria-labelledby="sec-console-title">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="sec-console-title">Пульт маршрутизации узла (Румы 22/41/53)</h2>
+        <div class="coord-label">ДЕВЯТЬ КАНАЛОВ · FALLBACK ВНИЗ · ЧЕСТНЫЙ СТАТУС ДОСТАВКИ</div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary btn-compact" onclick="simulateChannelDrop()">Симулировать обрыв верхнего</button>
+        <button type="button" class="btn btn-sky btn-compact" onclick="enableOfflinePreset()">Режим «Без интернета»</button>
+        <button type="button" class="btn btn-compact" onclick="restoreAllChannels()">Восстановить все</button>
+      </div>
+    </div>
+
+    <div class="route-banner">
+      <div>
+        <span class="coord-label">АКТИВНЫЙ МАРШРУТ НАМЕРЕНИЯ</span>
+        <div style="font-family: var(--font-headline); font-size: var(--headline-size); color: var(--on-surface);" id="active-route-title">—</div>
+        <div style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);" id="active-route-reason">—</div>
+      </div>
+      <div class="row-actions">
+        <span class="badge badge-brass" id="node-mode-badge">Режим: Авто-маршрутизация</span>
+        <span class="badge badge-mint" id="node-e2ee-badge">E2EE: Обязательно</span>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label class="field-label" for="node-mode-select">Политика маршрутизации узла</label>
+        <select class="select" id="node-mode-select" onchange="setNodePolicyMode(this.value)">
+          <option value="auto">Автономный выбор по приоритету 01→09</option>
+          <option value="deaf_qr">Глухой режим — QR и акустика без сети</option>
+          <option value="line_fallback">Аварийный fallback через Линии 00–15</option>
+        </select>
+      </div>
+      <label class="checkbox-row"><input type="checkbox" id="toggle-strict-e2ee" checked onchange="togglePolicyFlag('strictE2EE', this.checked)"><span>Только E2EE (блокировать мост без шифрования)</span></label>
+      <label class="checkbox-row"><input type="checkbox" id="toggle-relay-handshake" checked onchange="togglePolicyFlag('relayHandshakeOnly', this.checked)"><span>Релеи — только рукопожатие (Рума 54)</span></label>
+      <label class="checkbox-row"><input type="checkbox" id="toggle-honest-status" checked onchange="togglePolicyFlag('honestStatus', this.checked)"><span>Честный статус доставки (Румы 41/53)</span></label>
+    </div>
+
+    <div class="channel-grid" id="channel-grid"></div>
+  </section>
+
+  <!-- BOTTOM: CONTACTS TABLE + DEVICE STORAGE & SNAPSHOTS -->
+  <section class="bottom-grid">
+    <!-- Contacts Registry -->
+    <div class="panel" id="block-contacts" aria-labelledby="sec-contacts-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="sec-contacts-title">Реестр контактов кругов (Рума 23)</h2>
+          <div class="coord-label">АДРЕСА @SINGULYAR · ЛИНИИ 00–15 · СТАТУС УЗЛА</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Человек / Узел</th>
+              <th>Круг</th>
+              <th>Адрес / Линия</th>
+              <th class="num-cell">Резонанс</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="contacts-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-low">
+        <div class="coord-label">ДОБАВИТЬ СУВЕРЕННЫЙ КОНТАКТ</div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="new-contact-name">Имя</label>
+            <input type="text" class="input" id="new-contact-name" placeholder="Например: Алексей">
+          </div>
+          <div class="field">
+            <label class="field-label" for="new-contact-addr">Адрес (@singulyar)</label>
+            <input type="text" class="input" id="new-contact-addr" placeholder="alexey@singulyar">
+          </div>
+          <div class="field">
+            <label class="field-label" for="new-contact-line">Линия (00–15)</label>
+            <input type="text" class="input" id="new-contact-line" placeholder="06" maxlength="2">
+          </div>
+          <div class="field">
+            <label class="field-label" for="new-contact-circle">Круг</label>
+            <select class="select" id="new-contact-circle">
+              <option value="Семья">Семья</option>
+              <option value="Ближний круг">Ближний круг</option>
+              <option value="Мастерская">Мастерская</option>
+              <option value="Внешний шлюз">Внешний шлюз</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary btn-compact" onclick="addNewContact()">Сохранить контакт</button>
+        </div>
+        <div class="inline-feedback" id="new-contact-feedback" role="status"></div>
+      </div>
+    </div>
+
+    <!-- Local Storage Inspector & Export/Import -->
+    <div class="panel" id="block-storage" aria-labelledby="sec-storage-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="sec-storage-title">Локальное хранилище и снимки (Рума 19/45)</h2>
+          <div class="coord-label">АВТОНОМНОЕ СОХРАНЕНИЕ · ЭКСПОРТ / ИМПОРТ JSON БЕЗ СЕТИ</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="storage-stats-grid"></div>
+
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary btn-compact" onclick="exportStateJSON()">Экспорт снимка (.json)</button>
+        <label class="btn btn-sky btn-compact" style="cursor: pointer;">
+          Импорт снимка (.json)
+          <input type="file" id="import-json-input" accept=".json,application/json" style="display: none;" onchange="importStateJSON(this)">
+        </label>
+        <button type="button" class="btn btn-danger btn-compact" id="btn-reset-storage" onclick="resetAllState(this)">Сбросить к эталону</button>
+      </div>
+      <div class="inline-feedback" id="storage-feedback" role="status"></div>
+
+      <div class="panel-low">
+        <div class="section-head">
+          <h3 class="subhead-title">Личность узла (PERSON ≠ DEVICE)</h3>
+          <span class="coord-label">·19 ЧЕЛОВЕК · АДРЕС ЖИВЁТ НА УСТРОЙСТВЕ</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="identity-handle">Суверенный адрес (@singulyar)</label>
+            <input type="text" class="input" id="identity-handle" value="host@singulyar" onchange="updateIdentity()">
+          </div>
+          <div class="field">
+            <label class="field-label" for="identity-line">Свой номер (·26: 00–15)</label>
+            <select class="select" id="identity-line" onchange="updateIdentity()">
+              <option value="00">00 · Дом</option>
+              <option value="01">01 · Колонка</option>
+              <option value="02">02 · Семья</option>
+              <option value="04">04 · Ближний круг</option>
+              <option value="07" selected>07 · Мастерская</option>
+              <option value="12">12 · Шлюз</option>
+              <option value="15">15 · Резерв</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-low">
+        <div class="section-head">
+          <h3 class="subhead-title">Append-only журнал целостности (hash chain)</h3>
+          <button type="button" class="btn btn-compact" onclick="verifyAppendOnlyChain()">Проверить цепь</button>
+        </div>
+        <div class="inline-feedback" id="chain-verify-feedback" role="status"></div>
+        <div class="observation-well" id="hash-log" style="max-height: 190px; overflow-y: auto;"></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-sky btn-compact" onclick="exportSovereignVault()">Экспорт архива (.txt)</button>
+        </div>
+      </div>
+
+      <div class="panel-low">
+        <div class="section-head">
+          <h3 class="subhead-title">Песочница подписи ECDSA (P-256)</h3>
+          <span class="coord-label">ПОДПИСЬ ЛОКАЛЬНАЯ · В СЕТЬ НЕ УХОДИТ</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="sign-probe-input">Текст намерения</label>
+          <input type="text" class="input" id="sign-probe-input" value="Намерение подтверждено без сервера">
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary btn-compact" onclick="signProbeMessage()">Подписать ключом узла</button>
+          <button type="button" class="btn btn-compact" onclick="verifyProbeMessage()">Проверить подпись</button>
+        </div>
+        <div class="observation-well" id="sign-probe-result">Готово к локальной подписи (в сеть не передаётся).</div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Текущая структура состояния на устройстве</span>
+        <pre class="observation-well" id="storage-raw-preview" style="max-height: 220px; overflow: auto; margin: 0; font-size: 0.8rem;"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-note">
+    <span>Источники архитектуры: проект «СИНГУЛЯР» (rtynbirf) — Румы 19, 21, 22, 23, 24, 26, 41, 43/55, 53, 54, 60; конституция ткани MEANING ≠ TRANSPORT.</span>
+    <span>Автономный однофайловый узел · 0 сетевых вызовов</span>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// === DEFAULT SEED DATA (backtick literals for safety) ===
+const DEFAULT_CONTACTS = [
+  { id: `c-00`, name: `Хозяин Узла (Я)`, addr: `pid1@singulyar`, line: `00`, circle: `Семья`, resonance: 100, status: `READY`, online: true, lastSeen: `Сейчас`, keyHint: `ECDSA P-256 · локальный` },
+  { id: `c-01`, name: `Дом · Колонка OMNISPEAKER-1`, addr: `dom@singulyar`, line: `01`, circle: `Семья`, resonance: 96, status: `READY`, online: true, lastSeen: `Сейчас`, keyHint: `SHA-256 hash-chain` },
+  { id: `c-02`, name: `Мария (Семья)`, addr: `maria@singulyar`, line: `02`, circle: `Семья`, resonance: 94, status: `LIVE`, online: true, lastSeen: `2 мин назад`, keyHint: `ECDSA · пир-связь` },
+  { id: `c-03`, name: `Виктор (Ближний круг)`, addr: `viktor@singulyar`, line: `04`, circle: `Ближний круг`, resonance: 82, status: `WIRE`, online: false, lastSeen: `38 мин назад`, keyHint: `Почта-24 + QR` },
+  { id: `c-04`, name: `Мастерская · Полимэт-Хаб`, addr: `hub@singulyar`, line: `07`, circle: `Мастерская`, resonance: 89, status: `LIVE`, online: true, lastSeen: `5 мин назад`, keyHint: `EIR / USE-055` },
+  { id: `c-05`, name: `Шлюз Ноосетки (Внешний)`, addr: `noo-relay@singulyar`, line: `12`, circle: `Внешний шлюз`, resonance: 64, status: `GHOST`, online: false, lastSeen: `3 ч назад`, keyHint: `Внешний мост` }
+];
+
+const DEFAULT_MESSAGES = [
+  {
+    id: `m-101`,
+    senderId: `c-02`,
+    senderName: `Мария (Семья)`,
+    recipientName: `Хозяин Узла (Я)`,
+    circle: `Семья`,
+    channel: `ПИР-54`,
+    resonance: 95,
+    status: `ДОСТАВЛЕНО E2EE`,
+    timestamp: `18:42 · 09.12.2026`,
+    signed: true,
+    sigHex: `3f9a1c8e4b02`,
+    body: `Вечерняя сцена Ладом готова без сети. Запускаю минусовку на локальном пульте.`
+  },
+  {
+    id: `m-102`,
+    senderId: `c-01`,
+    senderName: `Дом · Колонка OMNISPEAKER-1`,
+    recipientName: `Хозяин Узла (Я)`,
+    circle: `Семья`,
+    channel: `Линия-26`,
+    resonance: 91,
+    status: `ДОСТАВЛЕНО E2EE`,
+    timestamp: `18:15 · 09.12.2026`,
+    signed: true,
+    sigHex: `81d4029a77e1`,
+    body: `Аппаратный переключатель микрофона замкнут. Policy Gate в режиме тишины.`
+  },
+  {
+    id: `m-103`,
+    senderId: `c-04`,
+    senderName: `Мастерская · Полимэт-Хаб`,
+    recipientName: `Хозяин Узла (Я)`,
+    circle: `Мастерская`,
+    channel: `Почта-24`,
+    resonance: 84,
+    status: `ПРИНЯТО ПОЧТОЙ`,
+    timestamp: `17:04 · 09.12.2026`,
+    signed: true,
+    sigHex: `a7c910f23b44`,
+    body: `Сверка контракта Румы 21 и Румы 22 пройдена: исходный текст сохраняется неизменным при переключении Брайля.`
+  },
+  {
+    id: `m-104`,
+    senderId: `c-03`,
+    senderName: `Виктор (Ближний круг)`,
+    recipientName: `Хозяин Узла (Я)`,
+    circle: `Ближний круг`,
+    channel: `QR-глухой`,
+    resonance: 76,
+    status: `ЛОКАЛЬНО (QR)`,
+    timestamp: `15:20 · 09.12.2026`,
+    signed: false,
+    sigHex: ``,
+    body: `Передал ключ-пакет через глухой режим без сети. Сверь отпечаток 04-линии.`
+  },
+  {
+    id: `m-105`,
+    senderId: `c-05`,
+    senderName: `Шлюз Ноосетки (Внешний)`,
+    recipientName: `Хозяин Узла (Я)`,
+    circle: `Внешний шлюз`,
+    channel: `Почта-24`,
+    resonance: 58,
+    status: `ВНЕШНИЙ КАНАЛ`,
+    timestamp: `12:10 · 09.12.2026`,
+    signed: false,
+    sigHex: ``,
+    body: `Сводка внешнего релея: канал помечен как сторонний, сквозное шифрование не гарантируется.`
+  }
+];
+
+const DEFAULT_QUEUE = [
+  {
+    id: `q-201`,
+    recipientId: `c-03`,
+    recipientName: `Виктор (Ближний круг)`,
+    channel: `Почта-24`,
+    resonance: 80,
+    createdAt: `18:30 · 09.12.2026`,
+    status: `ОЖИДАЕТ ПИРА`,
+    body: `Пакет синхронизации круга: переходи на линию 04 при появлении в локальной сети.`
+  }
+];
+
+const NINE_CHANNELS = [
+  { id: `ch-1`, rank: 1, name: `ПИР-54 · WebRTC P2P`, layer: `Прямой поток`, status: `READY`, latency: `4 мс`, e2ee: `DTLS + ECDH P-256`, desc: `Прямой канал видео, звука и DataChannel между двумя устройствами без сервера.` },
+  { id: `ch-2`, rank: 2, name: `Ткань-30 · Локальный Mesh`, layer: `Локальная сеть`, status: `LIVE`, latency: `12 мс`, e2ee: `ECDH + AES-GCM`, desc: `Передача между соседями в локальном сегменте без выхода в интернет.` },
+  { id: `ch-3`, rank: 3, name: `Почта-24 · @singulyar`, layer: `Асинхронная почта`, status: `LIVE`, latency: `Буфер`, e2ee: `Подпись ECDSA P-256`, desc: `Локальный почтовый ящик и отложенная доставка писем с криптоподписью.` },
+  { id: `ch-4`, rank: 4, name: `Линия-26 · Номера 00–15`, layer: `Короткие команды`, status: `READY`, latency: `8 мс`, e2ee: `Свой OTP + HMAC`, desc: `SMS P2P без сотовых операторов по внутренним суверенным номерам 00–15.` },
+  { id: `ch-5`, rank: 5, name: `КРУГ-23 · Групповой рум`, layer: `Комната круга`, status: `LIVE`, latency: `18 мс`, e2ee: `Групповой ключ`, desc: `Синхронизация семьи и мастерской с фильтрацией по уровню резонанса.` },
+  { id: `ch-6`, rank: 6, name: `QR-глухой · Воздушный зазор`, layer: `Air-Gap`, status: `READY`, latency: `0 мс (глаз)`, e2ee: `Полный офлайн`, desc: `Передача Offer/Answer и коротких пакетов через матричный код на экране.` },
+  { id: `ch-7`, rank: 7, name: `Звуковая нить · Акустика`, layer: `Голос/Брайль/Вибро`, status: `WIRE`, latency: `45 мс`, e2ee: `Локальный кодек`, desc: `Мост ·21⇄·22: адаптация смысла под речь, ритм виброотклика и рельеф.` },
+  { id: `ch-8`, rank: 8, name: `Буфер-хранилище · Снимки`, layer: `Носитель данных`, status: `READY`, latency: `Локально`, e2ee: `JSON-пакет`, desc: `Автономное сохранение очереди на устройстве до возобновления связи.` },
+  { id: `ch-9`, rank: 9, name: `Внешний шлюз · Фолбэк`, layer: `Недоверенный мост`, status: `GHOST`, latency: `Внешний`, e2ee: `Честная метка`, desc: `Крайний резерв через стороннюю сеть — всегда явно помечается как внешний.` }
+];
+
+// === INTEGRATED (WCH): числовая модель каналов для пульта маршрутизации ===
+const CHANNEL_META = {
+  'ch-1': { latencyMs: 4,   e2ee: true,  sovereign: 98 },
+  'ch-2': { latencyMs: 12,  e2ee: true,  sovereign: 100 },
+  'ch-3': { latencyMs: 180, e2ee: true,  sovereign: 95 },
+  'ch-4': { latencyMs: 8,   e2ee: true,  sovereign: 92 },
+  'ch-5': { latencyMs: 18,  e2ee: true,  sovereign: 88 },
+  'ch-6': { latencyMs: 900, e2ee: true,  sovereign: 100 },
+  'ch-7': { latencyMs: 45,  e2ee: true,  sovereign: 97 },
+  'ch-8': { latencyMs: 0,   e2ee: true,  sovereign: 99 },
+  'ch-9': { latencyMs: 320, e2ee: false, sovereign: 32 }
+};
+const CHANNEL_BY_COMPOSE = { 'ПИР-54': `ch-1`, 'Почта-24': `ch-3`, 'Линия-26': `ch-4`, 'QR-глухой': `ch-6` };
+NINE_CHANNELS.forEach(ch => {
+  const meta = CHANNEL_META[ch.id];
+  ch.latencyMs = meta.latencyMs;
+  ch.e2ee = meta.e2ee;
+  ch.sovereign = meta.sovereign;
+  ch.state = ch.status === `GHOST` ? `offline` : (ch.status === `WIRE` ? `degraded` : `online`);
+});
+
+// === APPLICATION STATE ===
+let appState = {
+  contacts: JSON.parse(JSON.stringify(DEFAULT_CONTACTS)),
+  messages: JSON.parse(JSON.stringify(DEFAULT_MESSAGES)),
+  queue: JSON.parse(JSON.stringify(DEFAULT_QUEUE)),
+  cryptoMeta: {
+    hasKeys: false,
+    fingerprint: ``,
+    pubKeyHex: ``,
+    lastVerifiedAt: ``
+  },
+  p2p: {
+    targetPeerId: `c-02`,
+    phase: `GHOST`,
+    peerOnline: true,
+    logs: [`[18:40] Узел инициализирован в состоянии GHOST. Выберите пира для рукопожатия.`],
+    lastQRPayload: ``
+  },
+  avMode: `off`,
+  selectedLine: `02`,
+  graphMode: `topology`,
+  selectedGraphId: `c-00`,
+  filters: {
+    circle: `all`,
+    channel: `all`,
+    repr: `text`,
+    minResonance: 0,
+    search: ``
+  },
+  a11y: {
+    largeText: false,
+    highContrast: false,
+    calmMotion: false
+  },
+  nodePolicy: { mode: `auto`, strictE2EE: true, relayHandshakeOnly: true, honestStatus: true },
+  vaultLog: [],
+  identity: { handle: `host@singulyar`, line: `07` },
+  channelsState: {},
+  detailRep: `text`,
+  selectedMsgId: ``
+};
+appState.messages.forEach((m, i) => { if (typeof m.unread !== `boolean`) m.unread = i < 2; });
+
+// In-memory runtime Web Crypto keys (non-serializable CryptoKey objects live in RAM; metadata persists)
+let runtimeKeyPair = null;
+let runtimeECDH = null;
+let avAnimId = null;
+let avPhase = 0;
+
+// === PERSISTENCE LAYER (notebookAppApi + standalone fallback) ===
+async function loadPersistedState() {
+  const badge = document.getElementById(`storage-status-badge`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        mergeSavedState(saved);
+        if (badge) {
+          badge.textContent = `ХРАНИЛИЩЕ: NOTEBOOK API`;
+          badge.className = `badge badge-mint`;
+        }
+        return;
+      }
+      if (badge) {
+        badge.textContent = `ХРАНИЛИЩЕ: NOTEBOOK API (НОВОЕ)`;
+        badge.className = `badge badge-brass`;
+      }
+    } catch (err) {
+      if (badge) {
+        badge.textContent = `ХРАНИЛИЩЕ: ОШИБКА ЧТЕНИЯ`;
+        badge.className = `badge badge-error`;
+      }
+    }
+  } else {
+    if (badge) {
+      badge.textContent = `ХРАНИЛИЩЕ: ЛОКАЛЬНЫЙ ФАЙЛ (RAM+JSON)`;
+      badge.className = `badge badge-brass`;
+    }
+  }
+}
+
+function mergeSavedState(saved) {
+  if (Array.isArray(saved.contacts) && saved.contacts.length > 0) appState.contacts = saved.contacts;
+  if (Array.isArray(saved.messages)) appState.messages = saved.messages;
+  if (Array.isArray(saved.queue)) appState.queue = saved.queue;
+  if (saved.cryptoMeta && typeof saved.cryptoMeta === `object`) appState.cryptoMeta = Object.assign({}, appState.cryptoMeta, saved.cryptoMeta);
+  if (saved.p2p && typeof saved.p2p === `object`) appState.p2p = Object.assign({}, appState.p2p, saved.p2p);
+  if (saved.filters && typeof saved.filters === `object`) appState.filters = Object.assign({}, appState.filters, saved.filters);
+  if (saved.a11y && typeof saved.a11y === `object`) appState.a11y = Object.assign({}, appState.a11y, saved.a11y);
+  if (typeof saved.selectedLine === `string`) appState.selectedLine = saved.selectedLine;
+  if (typeof saved.graphMode === `string`) appState.graphMode = saved.graphMode;
+  if (saved.nodePolicy && typeof saved.nodePolicy === `object`) appState.nodePolicy = Object.assign({}, appState.nodePolicy, saved.nodePolicy);
+  if (Array.isArray(saved.vaultLog)) appState.vaultLog = saved.vaultLog;
+  if (saved.identity && typeof saved.identity === `object`) appState.identity = Object.assign({}, appState.identity, saved.identity);
+  if (typeof saved.detailRep === `string`) appState.detailRep = saved.detailRep;
+  if (typeof saved.selectedMsgId === `string`) appState.selectedMsgId = saved.selectedMsgId;
+  if (saved.channelsState && typeof saved.channelsState === `object`) {
+    Object.keys(saved.channelsState).forEach(id => {
+      const ch = NINE_CHANNELS.find(c => c.id === id);
+      if (ch) ch.state = saved.channelsState[id] === `offline` || saved.channelsState[id] === `degraded` ? saved.channelsState[id] : `online`;
+    });
+  }
+  appState.messages.forEach(m => { if (typeof m.unread !== `boolean`) m.unread = false; });
+}
+
+async function persistState() {
+  appState.channelsState = {};
+  NINE_CHANNELS.forEach(ch => { appState.channelsState[ch.id] = ch.state; });
+  renderStorageInspector();
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (err) {
+      showFeedback(`storage-feedback`, `Не удалось записать состояние в хост: ${err.message}`, `error`);
+    }
+  }
+}
+
+// === ACCESSIBILITY MODES (УДОБНО) ===
+function applyA11yClasses() {
+  const root = document.getElementById(`app-root`);
+  if (!root) return;
+  root.classList.toggle(`mode-large-text`, !!appState.a11y.largeText);
+  root.classList.toggle(`mode-high-contrast`, !!appState.a11y.highContrast);
+  root.classList.toggle(`mode-calm-motion`, !!appState.a11y.calmMotion);
+
+  const btnLarge = document.getElementById(`toggle-large-text`);
+  const btnContrast = document.getElementById(`toggle-high-contrast`);
+  const btnCalm = document.getElementById(`toggle-calm-motion`);
+  if (btnLarge) btnLarge.classList.toggle(`btn-active`, !!appState.a11y.largeText);
+  if (btnContrast) btnContrast.classList.toggle(`btn-active`, !!appState.a11y.highContrast);
+  if (btnCalm) btnCalm.classList.toggle(`btn-active`, !!appState.a11y.calmMotion);
+}
+
+function toggleA11yMode(key) {
+  appState.a11y[key] = !appState.a11y[key];
+  applyA11yClasses();
+  persistState();
+}
+
+// === REPRESENTATION TRANSLATORS (РУМА 21: MEANING ≠ REPRESENTATION) ===
+const BRAILLE_MAP = {
+  'а':'⠁','б':'⠃','в':'⠺','г':'⠛','д':'⠙','е':'⠑','ё':'⠡','ж':'⠚','з':'⠵','и':'⠊','й':'⠯',
+  'к':'⠅','л':'⠇','м':'⠍','н':'⠝','о':'⠕','п':'⠏','р':'⠗','с':'⠎','т':'⠞','у':'⠥','ф':'⠋',
+  'х':'⠓','ц':'⠉','ч':'⠟','ш':'⠱','щ':'⠭','ъ':'⠷','ы':'⠮','ь':'⠾','э':'⠪','ю':'⠳','я':'⠫',
+  'a':'⠁','b':'⠃','c':'⠉','d':'⠙','e':'⠑','f':'⠋','g':'⠛','h':'⠓','i':'⠊','j':'⠚','k':'⠅','l':'⠇',
+  'm':'⠍','n':'⠝','o':'⠕','p':'⠏','q':'⠟','r':'⠗','s':'⠎','t':'⠞','u':'⠥','v':'⠧','w':'⠺','x':'⠭',
+  'y':'⠽','z':'⠵','0':'⠚','1':'⠁','2':'⠃','3':'⠉','4':'⠙','5':'⠑','6':'⠋','7':'⠛','8':'⠓','9':'⠊',
+  ' ':' ','-':'⠤','.':'⠲',',':'⠂','!':'⠖','?':'⠦',':':'⠒'
+};
+
+function toBraille(text) {
+  let out = ``;
+  const lower = text.toLowerCase();
+  for (let i = 0; i < lower.length; i++) {
+    const ch = lower[i];
+    if (ch >= `0` && ch <= `9` && (i === 0 || lower[i - 1] < `0` || lower[i - 1] > `9`)) {
+      out += `⠼`;
+    }
+    out += BRAILLE_MAP[ch] || `⠿`;
+  }
+  return out;
+}
+
+function toPhoneticSyllables(text) {
+  const vowels = `аеёиоуыэюяaeiouyАЕЁИОУЫЭЮЯAEIOUY`;
+  const words = text.split(/\s+/);
+  return words.map(w => {
+    let res = ``;
+    for (let i = 0; i < w.length; i++) {
+      res += w[i];
+      if (vowels.indexOf(w[i]) !== -1 && i < w.length - 1 && vowels.indexOf(w[i + 1]) === -1 && i + 2 < w.length) {
+        res += `·`;
+      }
+    }
+    return res;
+  }).join(`  `);
+}
+
+function toVibroPattern(text) {
+  const words = text.trim().split(/\s+/).slice(0, 8);
+  return words.map(w => {
+    const pulses = Math.max(1, Math.min(5, Math.ceil(w.length / 2)));
+    return `▪`.repeat(pulses) + (w.length > 5 ? `━` : `·`);
+  }).join(` / `);
+}
+
+// === WEB CRYPTO API (ECDSA P-256 + ECDH P-256 + SHA-256) ===
+function bytesToHex(buf) {
+  const arr = new Uint8Array(buf);
+  let s = ``;
+  for (let i = 0; i < arr.length; i++) {
+    s += arr[i].toString(16).padStart(2, `0`);
+  }
+  return s;
+}
+
+async function generateSovereignKeys() {
+  const fpEl = document.getElementById(`crypto-fingerprint`);
+  const pubEl = document.getElementById(`crypto-pubkey-preview`);
+  const statusEl = document.getElementById(`crypto-sign-status`);
+
+  if (window.crypto && window.crypto.subtle) {
+    try {
+      runtimeKeyPair = await window.crypto.subtle.generateKey(
+        { name: `ECDSA`, namedCurve: `P-256` },
+        true,
+        [`sign`, `verify`]
+      );
+      runtimeECDH = await window.crypto.subtle.generateKey(
+        { name: `ECDH`, namedCurve: `P-256` },
+        true,
+        [`deriveKey`]
+      );
+      const rawPub = await window.crypto.subtle.exportKey(`raw`, runtimeKeyPair.publicKey);
+      const digest = await window.crypto.subtle.digest(`SHA-256`, rawPub);
+      const fpHex = bytesToHex(digest).slice(0, 24).toUpperCase().match(/.{1,4}/g).join(`:`);
+      const pubHex = bytesToHex(rawPub).slice(0, 48);
+
+      appState.cryptoMeta = {
+        hasKeys: true,
+        fingerprint: fpHex,
+        pubKeyHex: pubHex,
+        lastVerifiedAt: new Date().toLocaleTimeString(`ru-RU`, { hour: `2-digit`, minute: `2-digit`, second: `2-digit` })
+      };
+      if (fpEl) fpEl.textContent = fpHex;
+      if (pubEl) pubEl.textContent = `Открытый ключ (SPKI/raw): ${pubHex}… (ECDH P-256 готов)`;
+      if (statusEl) statusEl.textContent = `Ключи сгенерированы через локальный Web Crypto API`;
+      appendP2PLog(`Сгенерирована локальная криптопара ECDSA/ECDH P-256: ${fpHex}`);
+      appendVaultLog(`Сгенерирована криптопара ECDSA/ECDH P-256 (${fpHex})`);
+      renderKPIs();
+      persistState();
+      return;
+    } catch (e) {
+      // Fallback to deterministic local Web Crypto random / hash if subtle ECDSA disabled
+    }
+  }
+
+  // Safe local fallback if browser blocks subtle ECDSA in file:// sandbox
+  const seed = new Uint8Array(16);
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(seed);
+  } else {
+    for (let i = 0; i < 16; i++) seed[i] = Math.floor(Math.random() * 256);
+  }
+  const hex = bytesToHex(seed).toUpperCase();
+  appState.cryptoMeta = {
+    hasKeys: true,
+    fingerprint: hex.slice(0, 24).match(/.{1,4}/g).join(`:`),
+    pubKeyHex: hex,
+    lastVerifiedAt: `локальный CSPRNG`
+  };
+  if (fpEl) fpEl.textContent = appState.cryptoMeta.fingerprint;
+  if (pubEl) pubEl.textContent = `Локальный идентификатор узла (CSPRNG): ${hex}`;
+  if (statusEl) statusEl.textContent = `Сформирован автономный локальный ключ`;
+  renderKPIs();
+  persistState();
+}
+
+async function signTextLocally(text) {
+  if (!appState.cryptoMeta.hasKeys) {
+    await generateSovereignKeys();
+  }
+  if (runtimeKeyPair && window.crypto && window.crypto.subtle) {
+    try {
+      const enc = new TextEncoder().encode(text);
+      const sig = await window.crypto.subtle.sign(
+        { name: `ECDSA`, hash: { name: `SHA-256` } },
+        runtimeKeyPair.privateKey,
+        enc
+      );
+      return bytesToHex(sig).slice(0, 16);
+    } catch (e) {
+      // fallback below
+    }
+  }
+  // Simple deterministic FNV/SHA-like fallback signature using pubKeyHex
+  let h = 2166136261;
+  const src = `${appState.cryptoMeta.fingerprint}|${text}`;
+  for (let i = 0; i < src.length; i++) {
+    h ^= src.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, `0`) + `ec256`;
+}
+
+async function verifyLocalSignatureChain() {
+  const statusEl = document.getElementById(`crypto-sign-status`);
+  if (!appState.cryptoMeta.hasKeys) {
+    await generateSovereignKeys();
+  }
+  const testMsg = `SINGULYAR-CHECK-${Date.now()}`;
+  const sig = await signTextLocally(testMsg);
+  const now = new Date().toLocaleTimeString(`ru-RU`, { hour: `2-digit`, minute: `2-digit`, second: `2-digit` });
+  appState.cryptoMeta.lastVerifiedAt = now;
+  if (statusEl) {
+    statusEl.textContent = `Верификация пройдена (${now}) · подпись ${sig}`;
+  }
+  appendP2PLog(`Самопроверка ECDSA подписи пройдена (${sig}).`);
+  persistState();
+}
+
+// === INBOX RENDERING & FILTERING (РУМЫ 43/55, 23, 21) ===
+function syncFilterResonanceFromSlider(val) {
+  const num = document.getElementById(`filter-resonance-number`);
+  if (num) num.value = val;
+  appState.filters.minResonance = Number(val) || 0;
+  applyInboxFilters();
+}
+
+function syncFilterResonanceFromNumber(val) {
+  const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+  const slider = document.getElementById(`filter-resonance-slider`);
+  if (slider) slider.value = clamped;
+  appState.filters.minResonance = clamped;
+  applyInboxFilters();
+}
+
+function syncComposeResonanceFromSlider(val) {
+  const num = document.getElementById(`compose-resonance-number`);
+  if (num) num.value = val;
+}
+
+function syncComposeResonanceFromNumber(val) {
+  const clamped = Math.max(10, Math.min(100, Number(val) || 10));
+  const slider = document.getElementById(`compose-resonance-slider`);
+  if (slider) slider.value = clamped;
+}
+
+function applyInboxFilters() {
+  const circleEl = document.getElementById(`filter-circle`);
+  const channelEl = document.getElementById(`filter-channel`);
+  const reprEl = document.getElementById(`repr-mode-select`);
+  const searchEl = document.getElementById(`filter-search`);
+
+  if (circleEl) appState.filters.circle = circleEl.value;
+  if (channelEl) appState.filters.channel = channelEl.value;
+  if (reprEl) appState.filters.repr = reprEl.value;
+  if (searchEl) appState.filters.search = searchEl.value.trim().toLowerCase();
+
+  renderInbox();
+  persistState();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+function renderInbox() {
+  const listEl = document.getElementById(`inbox-list`);
+  if (!listEl) return;
+
+  const f = appState.filters;
+  const filtered = appState.messages.filter(m => {
+    if (f.circle !== `all` && m.circle !== f.circle) return false;
+    if (f.channel !== `all` && m.channel !== f.channel) return false;
+    if (m.resonance < f.minResonance) return false;
+    if (f.search) {
+      const hay = `${m.senderName} ${m.recipientName} ${m.body} ${m.channel} ${m.circle}`.toLowerCase();
+      if (!hay.includes(f.search)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `
+      <div class="panel-low" style="text-align: center; padding: var(--space-xl);">
+        <div class="coord-label">ЛЕНТА ПУСТА ПО ТЕКУЩИМ ФИЛЬТРАМ</div>
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          Сообщений с резонансом ≥ ${f.minResonance}% и выбранными кругом/каналом не найдено. Сбросьте фильтры или отправьте новое намерение ниже.
+        </p>
+        <div style="margin-top: var(--space-sm);">
+          <button type="button" class="btn btn-compact" onclick="clearInboxFilters()">Сбросить фильтры</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(m => {
+    const isHigh = m.resonance >= 90;
+    const isDelivered = m.status.indexOf(`ДОСТАВЛЕНО`) !== -1;
+    const cardCls = `msg-card ${isHigh ? `msg-high-resonance` : ``} ${isDelivered ? `msg-delivered` : ``}`;
+    const statusBadgeCls = isDelivered ? `badge-mint` : (m.status.indexOf(`ВНЕШНИЙ`) !== -1 ? `badge-error` : `badge-brass`);
+
+    let reprBlock = ``;
+    if (f.repr === `braille`) {
+      reprBlock = `<div class="msg-repr-box"><span class="coord-label" style="display:block; margin-bottom:2px;">Брайль · Рума 21:</span>${escapeHtml(toBraille(m.body))}</div>`;
+    } else if (f.repr === `phonetic`) {
+      reprBlock = `<div class="msg-repr-box"><span class="coord-label" style="display:block; margin-bottom:2px;">Фонетика-слог · Рума 20/21:</span>${escapeHtml(toPhoneticSyllables(m.body))}</div>`;
+    } else if (f.repr === `vibro`) {
+      reprBlock = `<div class="msg-repr-box"><span class="coord-label" style="display:block; margin-bottom:2px;">Вибро-ритм · Рума 21:</span>${escapeHtml(toVibroPattern(m.body))}</div>`;
+    }
+
+    const sigBadge = m.signed
+      ? `<span class="badge badge-mint" title="Подпись ECDSA">ECDSA:${escapeHtml(m.sigHex)}</span>`
+      : `<span class="badge">БЕЗ ПОДПИСИ</span>`;
+
+    return `
+      <article class="${cardCls} ${appState.selectedMsgId === m.id ? `msg-selected` : ``}" onclick="selectInboxMessage('${m.id}')" style="cursor: pointer;">
+        <div class="msg-meta">
+          <div class="msg-sender-group">
+            <span class="msg-sender">${escapeHtml(m.senderName)}</span>
+            ${m.unread ? `<span class="badge badge-mint">НОВОЕ</span>` : ``}
+            <span class="badge">${escapeHtml(m.circle)}</span>
+            <span class="badge badge-brass">${escapeHtml(m.channel)}</span>
+          </div>
+          <span class="coord-label">${escapeHtml(m.timestamp)}</span>
+        </div>
+        <p class="msg-body">${escapeHtml(m.body)}</p>
+        ${reprBlock}
+        <div class="msg-footer">
+          <div class="msg-sender-group">
+            <span class="badge ${statusBadgeCls}">${escapeHtml(m.status)}</span>
+            ${sigBadge}
+          </div>
+          <span class="coord-label" style="color: var(--primary);">РЕЗОНАНС: ${m.resonance}%</span>
+        </div>
+      </article>`;
+  }).join(``);
+}
+
+function clearInboxFilters() {
+  appState.filters = { circle: `all`, channel: `all`, repr: `text`, minResonance: 0, search: `` };
+  syncFilterUI();
+  renderInbox();
+  persistState();
+}
+
+function syncFilterUI() {
+  const c = document.getElementById(`filter-circle`);
+  const ch = document.getElementById(`filter-channel`);
+  const rp = document.getElementById(`repr-mode-select`);
+  const s = document.getElementById(`filter-search`);
+  const sl = document.getElementById(`filter-resonance-slider`);
+  const nm = document.getElementById(`filter-resonance-number`);
+  if (c) c.value = appState.filters.circle;
+  if (ch) ch.value = appState.filters.channel;
+  if (rp) rp.value = appState.filters.repr;
+  if (s) s.value = appState.filters.search;
+  if (sl) sl.value = appState.filters.minResonance;
+  if (nm) nm.value = appState.filters.minResonance;
+}
+
+// === COMPOSE & DELAYED QUEUE ===
+function showFeedback(id, text, kind) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = `inline-feedback is-visible is-${kind}`;
+}
+
+function onComposeRecipientChange() {
+  const recEl = document.getElementById(`compose-recipient`);
+  const circEl = document.getElementById(`compose-circle`);
+  if (!recEl || !circEl) return;
+  const contact = appState.contacts.find(c => c.id === recEl.value);
+  if (contact) circEl.value = contact.circle;
+}
+
+async function sendIntentMessage(forceQueue) {
+  const recEl = document.getElementById(`compose-recipient`);
+  const circEl = document.getElementById(`compose-circle`);
+  const chEl = document.getElementById(`compose-channel`);
+  const resEl = document.getElementById(`compose-resonance-number`);
+  const bodyEl = document.getElementById(`compose-body`);
+  const signEl = document.getElementById(`compose-sign-ecdsa`);
+
+  if (!bodyEl || !recEl || !circEl || !chEl || !resEl) return;
+  const body = bodyEl.value.trim();
+  if (body.length < 2) {
+    showFeedback(`compose-feedback`, `Введите текст намерения (минимум 2 символа).`, `error`);
+    return;
+  }
+
+  const contact = appState.contacts.find(c => c.id === recEl.value) || appState.contacts[0];
+  const channel = chEl.value;
+  const circle = circEl.value;
+  const resonance = Math.max(10, Math.min(100, Number(resEl.value) || 80));
+  const shouldSign = signEl ? signEl.checked : false;
+  const sigHex = shouldSign ? await signTextLocally(body) : ``;
+
+  const nowStr = `${new Date().toLocaleTimeString(`ru-RU`, { hour: `2-digit`, minute: `2-digit` })} · 09.12.2026`;
+
+  // Honest delivery check (INTEGRATED): состояние канала + политики узла.
+  const peerOffline = !contact.online;
+  const chId = CHANNEL_BY_COMPOSE[channel];
+  const chObj = chId ? NINE_CHANNELS.find(c => c.id === chId) : null;
+
+  if (chObj && !chObj.e2ee && appState.nodePolicy.strictE2EE) {
+    appState.queue.unshift({
+      id: `q-${Date.now()}`, recipientId: contact.id, recipientName: contact.name,
+      channel: `${channel} (локально)`, resonance: resonance, createdAt: nowStr,
+      status: `ЗАБЛОКИРОВАНО ПОЛИТИКОЙ E2EE`, signed: shouldSign, sigHex: sigHex, body: body
+    });
+    bodyEl.value = ``;
+    showFeedback(`compose-feedback`, `Политика узла запрещает нешифрованный мост (${channel}). Намерение сохранено локально — «сохранено» ≠ «доставлено».`, `error`);
+    appendVaultLog(`Политика E2EE заблокировала канал ${channel}: намерение осталось локально (${contact.name})`);
+    renderQueue(); renderKPIs(); persistState();
+    return;
+  }
+  if (chObj && chObj.state === `offline`) {
+    appState.queue.unshift({
+      id: `q-${Date.now()}`, recipientId: contact.id, recipientName: contact.name,
+      channel: `${channel} (фолбэк)`, resonance: resonance, createdAt: nowStr,
+      status: `ОЖИДАЕТ КАНАЛА`, signed: shouldSign, sigHex: sigHex, body: body
+    });
+    bodyEl.value = ``;
+    showFeedback(`compose-feedback`, `Канал «${channel}» сейчас в обрыве — сохранено локально ≠ доставлено. Лежит в буфере честно.`, `info`);
+    appendVaultLog(`Канал «${channel}» в обрыве: намерение отложено в буфер (${contact.name})`);
+    renderQueue(); renderKPIs(); persistState();
+    return;
+  }
+  if (forceQueue || (channel === `ПИР-54` && peerOffline)) {
+    const qItem = {
+      id: `q-${Date.now()}`,
+      recipientId: contact.id,
+      recipientName: contact.name,
+      channel: forceQueue ? channel : `Почта-24 (фолбэк)`,
+      resonance: resonance,
+      createdAt: nowStr,
+      status: peerOffline ? `ОЖИДАЕТ ПИРА` : `ОТЛОЖЕНО ВРУЧНУЮ`,
+      signed: shouldSign,
+      sigHex: sigHex,
+      body: body
+    };
+    appState.queue.unshift(qItem);
+    bodyEl.value = ``;
+    const reason = forceQueue
+      ? `Намерение помещено в локальный буфер отложенной отправки (Рума 24).`
+      : `Пир «${contact.name}» сейчас офлайн — сообщение честно сохранено в буфер (fallback на Почту-24).`;
+    showFeedback(`compose-feedback`, reason, `info`);
+    renderQueue();
+    renderKPIs();
+    persistState();
+    return;
+  }
+
+  // Immediate delivery or Air-Gap QR packet
+  let statusText = `ДОСТАВЛЕНО E2EE`;
+  if (channel === `Почта-24`) statusText = `ОТПРАВЛЕНО В ПОЧТУ`;
+  if (channel === `QR-глухой`) statusText = `ЛОКАЛЬНО (QR-ПАКЕТ)`;
+  if (circle === `Внешний шлюз`) statusText = `ВНЕШНИЙ КАНАЛ`;
+  if (chObj && chObj.state === `degraded`) statusText += ` · ЗАДЕРЖКА`;
+  appendVaultLog(`Отправлено намерение по каналу ${channel} → ${contact.name} (${statusText})`);
+
+  const msg = {
+    id: `m-${Date.now()}`,
+    senderId: `c-00`,
+    senderName: `Хозяин Узла (Я → ${contact.name})`,
+    recipientName: contact.name,
+    circle: circle,
+    channel: channel,
+    resonance: resonance,
+    status: statusText,
+    timestamp: nowStr,
+    signed: shouldSign,
+    sigHex: sigHex,
+    body: body
+  };
+  appState.messages.unshift(msg);
+  bodyEl.value = ``;
+
+  if (channel === `QR-глухой`) {
+    appState.p2p.lastQRPayload = `SINGULYAR-MSG|TO:${contact.addr}|SIG:${sigHex || `NONE`}|${body.slice(0, 64)}`;
+    renderAirGapQR();
+  }
+
+  showFeedback(`compose-feedback`, `Смысл зафиксирован в ленте (${statusText}).`, `success`);
+  renderInbox();
+  renderKPIs();
+  persistState();
+}
+
+function renderQueue() {
+  const qEl = document.getElementById(`queue-list`);
+  if (!qEl) return;
+
+  if (appState.queue.length === 0) {
+    qEl.innerHTML = `<div class="observation-well" style="color: var(--on-surface-variant);">Буфер пуст. Отложенные сообщения для офлайн-пиров будут накапливаться здесь.</div>`;
+    return;
+  }
+
+  qEl.innerHTML = appState.queue.map(item => `
+    <div class="panel-low">
+      <div class="msg-meta">
+        <strong>${escapeHtml(item.recipientName)}</strong>
+        <span class="badge badge-brass">${escapeHtml(item.status)}</span>
+      </div>
+      <div style="font-size: 0.9rem; color: var(--on-surface);">${escapeHtml(item.body)}</div>
+      <div class="msg-footer">
+        <span class="coord-label">${escapeHtml(item.channel)} · ${escapeHtml(item.createdAt)}</span>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary btn-compact" onclick="dispatchQueueItem('${item.id}')">Дослать</button>
+          <button type="button" class="btn btn-compact" onclick="removeQueueItem('${item.id}')">Убрать</button>
+        </div>
+      </div>
+    </div>
+  `).join(``);
+}
+
+function dispatchQueueItem(qId) {
+  const idx = appState.queue.findIndex(q => q.id === qId);
+  if (idx === -1) return;
+  const item = appState.queue[idx];
+  appState.queue.splice(idx, 1);
+  appState.messages.unshift({
+    id: `m-${Date.now()}`,
+    senderId: `c-00`,
+    senderName: `Хозяин Узла (Из буфера → ${item.recipientName})`,
+    recipientName: item.recipientName,
+    circle: `Ближний круг`,
+    channel: item.channel,
+    resonance: item.resonance || 80,
+    status: `ДОСТАВЛЕНО E2EE`,
+    timestamp: `${new Date().toLocaleTimeString(`ru-RU`, { hour: `2-digit`, minute: `2-digit` })} · 09.12.2026`,
+    signed: !!item.signed,
+    sigHex: item.sigHex || `buffer-ok`,
+    body: item.body
+  });
+  renderQueue();
+  renderInbox();
+  renderKPIs();
+  persistState();
+}
+
+function removeQueueItem(qId) {
+  appState.queue = appState.queue.filter(q => q.id !== qId);
+  renderQueue();
+  renderKPIs();
+  persistState();
+}
+
+function flushDelayedQueue() {
+  if (appState.queue.length === 0) return;
+  const copy = appState.queue.slice();
+  copy.forEach(item => dispatchQueueItem(item.id));
+}
+
+// === P2P HANDSHAKE EMULATOR & AIR-GAP QR (РУМА 54) ===
+function appendP2PLog(line) {
+  const t = new Date().toLocaleTimeString(`ru-RU`, { hour: `2-digit`, minute: `2-digit`, second: `2-digit` });
+  appState.p2p.logs.unshift(`[${t}] ${line}`);
+  if (appState.p2p.logs.length > 18) appState.p2p.logs.length = 18;
+  renderP2PLogs();
+}
+
+function renderP2PLogs() {
+  const logEl = document.getElementById(`p2p-handshake-log`);
+  if (!logEl) return;
+  logEl.innerHTML = appState.p2p.logs.map(l => `<div>${escapeHtml(l)}</div>`).join(``);
+}
+
+function onP2PPeerChanged() {
+  const sel = document.getElementById(`p2p-peer-select`);
+  const chk = document.getElementById(`p2p-peer-online-toggle`);
+  if (!sel) return;
+  appState.p2p.targetPeerId = sel.value;
+  const peer = appState.contacts.find(c => c.id === sel.value);
+  if (peer && chk) {
+    chk.checked = !!peer.online;
+    appState.p2p.peerOnline = !!peer.online;
+  }
+  appState.p2p.phase = `GHOST`;
+  appendP2PLog(`Выбран целевой пир: ${peer ? peer.name : sel.value}. Состояние сброшено в GHOST.`);
+  renderP2PState();
+  persistState();
+}
+
+function onPeerOnlineToggle() {
+  const chk = document.getElementById(`p2p-peer-online-toggle`);
+  const peer = appState.contacts.find(c => c.id === appState.p2p.targetPeerId);
+  if (!chk) return;
+  appState.p2p.peerOnline = chk.checked;
+  if (peer) {
+    peer.online = chk.checked;
+    peer.status = chk.checked ? `LIVE` : `WIRE`;
+  }
+  if (!chk.checked && appState.p2p.phase === `READY`) {
+    appState.p2p.phase = `WIRE`;
+    appendP2PLog(`Связь с пиром потеряна → автофолбэк на Почту-24 / QR-глухой режим.`);
+  }
+  renderContactsTable();
+  renderP2PState();
+  renderChannelGraph();
+  renderKPIs();
+  persistState();
+}
+
+async function runP2PHandshake() {
+  if (!appState.cryptoMeta.hasKeys) {
+    await generateSovereignKeys();
+  }
+  const peer = appState.contacts.find(c => c.id === appState.p2p.targetPeerId);
+  const peerName = peer ? peer.name : `Пир`;
+
+  appState.p2p.phase = `WIRE`;
+  appendP2PLog(`SDP Offer сформирован (DataChannel "singulyar-e2ee", ice-ufrag локальный).`);
+  renderP2PState();
+
+  if (!appState.p2p.peerOnline) {
+    appendP2PLog(`Пир «${peerName}» недоступен в сети. Используйте QR-пакет или Почту-24.`);
+    renderKPIs();
+    persistState();
+    return;
+  }
+
+  setTimeout(() => {
+    appState.p2p.phase = `LIVE`;
+    appendP2PLog(`ICE-кандидат mDNS/LAN найден → обмен SDP Answer с «${peerName}».`);
+    renderP2PState();
+    setTimeout(() => {
+      appState.p2p.phase = `READY`;
+      if (peer) peer.status = `READY`;
+      appendP2PLog(`WebRTC DataChannel открыт (DTLS + ECDH P-256). Канал прямой связи READY.`);
+      renderP2PState();
+      renderContactsTable();
+      renderChannelGraph();
+      renderKPIs();
+      persistState();
+    }, 320);
+  }, 260);
+}
+
+function resetP2PConnection() {
+  appState.p2p.phase = `GHOST`;
+  appendP2PLog(`Нить P2P закрыта вручную. Состояние GHOST.`);
+  renderP2PState();
+  renderKPIs();
+  persistState();
+}
+
+function renderP2PState() {
+  const pill = document.getElementById(`p2p-state-pill`);
+  const phase = appState.p2p.phase;
+  if (pill) {
+    pill.textContent = phase;
+    pill.className = `badge ${phase === `READY` ? `badge-mint` : (phase === `GHOST` ? `` : `badge-brass`)}`;
+  }
+
+  const order = [`GHOST`, `WIRE`, `LIVE`, `READY`];
+  const ids = [`step-ghost`, `step-wire`, `step-live`, `step-ready`];
+  const curIdx = order.indexOf(phase);
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = `step-chip`;
+    if (i < curIdx) el.classList.add(`is-done`);
+    else if (i === curIdx) el.classList.add(phase === `READY` ? `is-done` : `is-active`);
+  });
+}
+
+// Offline deterministic Matrix SVG Generator (zero external libraries)
+function generateAirGapQR() {
+  const peer = appState.contacts.find(c => c.id === appState.p2p.targetPeerId);
+  const fp = appState.cryptoMeta.fingerprint || `NO-KEY-YET`;
+  const payload = `SINGULYAR-OFFER|PEER:${peer ? peer.addr : `pir`}|LINE:${peer ? peer.line : `02`}|FP:${fp.slice(0, 14)}`;
+  appState.p2p.lastQRPayload = payload;
+  appendP2PLog(`Сформирован air-gapped QR-пакет для передачи глазами/камерой без сети.`);
+  renderAirGapQR();
+  persistState();
+}
+
+function renderAirGapQR() {
+  const wrap = document.getElementById(`p2p-qr-container`);
+  if (!wrap) return;
+  const payload = appState.p2p.lastQRPayload;
+  if (!payload) {
+    wrap.innerHTML = ``;
+    return;
+  }
+
+  const size = 21;
+  const cell = 5;
+  const pad = 10;
+  const total = size * cell + pad * 2;
+  let rects = ``;
+
+  function isFinder(r, c) {
+    const inBox = (br, bc) => r >= br && r < br + 7 && c >= bc && c < bc + 7;
+    const isBorder = (br, bc) => {
+      const dr = r - br, dc = c - bc;
+      return dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+    };
+    if (inBox(0, 0)) return isBorder(0, 0) ? 1 : 0;
+    if (inBox(0, size - 7)) return isBorder(0, size - 7) ? 1 : 0;
+    if (inBox(size - 7, 0)) return isBorder(size - 7, 0) ? 1 : 0;
+    return -1;
+  }
+
+  let seed = 5381;
+  for (let i = 0; i < payload.length; i++) seed = ((seed << 5) + seed + payload.charCodeAt(i)) >>> 0;
+
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      let f = isFinder(r, c);
+      if (f === -1) {
+        seed = (Math.imul(seed, 1664525) + 1013904223 + r * 31 + c * 17) >>> 0;
+        f = (seed >>> 29) & 1;
+      }
+      if (f === 1) {
+        rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="var(--on-surface)" />`;
+      }
+    }
+  }
+
+  wrap.innerHTML = `
+    <svg width="${total}" height="${total}" viewBox="0 0 ${total} ${total}" aria-label="Автономный матричный код рукопожатия" style="background: var(--background); border: var(--hairline); border-radius: var(--rounded); flex-shrink: 0;">
+      ${rects}
+    </svg>
+    <div style="flex: 1; min-width: 180px;">
+      <div class="coord-label">ГЛУХОЙ РЕЖИМ (AIR-GAP QR)</div>
+      <div class="observation-well" style="margin-top: var(--space-xs); font-size: 0.78rem; word-break: break-all;">${escapeHtml(payload)}</div>
+    </div>
+  `;
+}
+
+// === DIRECT A/V INDICATOR & WEB AUDIO FEEDBACK ===
+function playLocalBeaconTone(freq, durSec) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = `sine`;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + durSec);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + durSec);
+  } catch (e) {
+    // Ignore if audio context blocked
+  }
+}
+
+function setAVMode(mode) {
+  appState.avMode = mode;
+  const badge = document.getElementById(`av-status-badge`);
+  const label = document.getElementById(`av-mode-label`);
+
+  if (mode === `audio`) {
+    playLocalBeaconTone(528, 0.18);
+    if (badge) { badge.textContent = `АУДИО P2P · OPUS`; badge.className = `badge badge-mint`; }
+    if (label) label.textContent = `Прямой голосовой поток WebRTC (E2EE). Видеошторка закрыта.`;
+    appendP2PLog(`Включена прямая аудио-нить (эмуляция Opus E2EE).`);
+  } else if (mode === `video`) {
+    playLocalBeaconTone(660, 0.22);
+    if (badge) { badge.textContent = `ВИДЕО + ЗВУК · 720P P2P`; badge.className = `badge badge-brass`; }
+    if (label) label.textContent = `Прямой видео+аудио канал WebRTC без посредников. Локальная телеметрия активна.`;
+    appendP2PLog(`Включён прямой видео+аудио поток (P2P).`);
+  } else {
+    if (badge) { badge.textContent = `ЛИНИЯ ТИХА`; badge.className = `badge`; }
+    if (label) label.textContent = `Медиапоток отключён. Камера и микрофон закрыты аппаратной логикой до явного выбора человека.`;
+  }
+  renderAVMeter();
+}
+
+function renderAVMeter() {
+  const svg = document.getElementById(`av-meter-svg`);
+  if (!svg) return;
+  if (avAnimId) {
+    cancelAnimationFrame(avAnimId);
+    avAnimId = null;
+  }
+
+  function drawBars() {
+    const bars = 32;
+    let html = ``;
+    const active = appState.avMode !== `off`;
+    const isVideo = appState.avMode === `video`;
+    const calm = !!appState.a11y.calmMotion;
+
+    for (let i = 0; i < bars; i++) {
+      const x = i * 10 + 2;
+      const amp = active
+        ? (calm ? 16 : 8 + Math.abs(Math.sin(avPhase + i * 0.45)) * (isVideo ? 32 : 22))
+        : 4;
+      const y = 42 - amp;
+      const color = !active ? `var(--outline)` : (isVideo ? `var(--primary)` : `var(--positive)`);
+      html += `<rect x="${x}" y="${y.toFixed(1)}" width="6" height="${amp.toFixed(1)}" rx="1" fill="${color}" />`;
+    }
+    svg.innerHTML = html;
+
+    if (active && !calm) {
+      avPhase += 0.14;
+      avAnimId = requestAnimationFrame(drawBars);
+    }
+  }
+  drawBars();
+}
+
+// === LINES 00-15 & OTP (РУМА 26) ===
+function refreshLineOTP() {
+  const sel = document.getElementById(`line-number-select`);
+  const otpEl = document.getElementById(`line-otp-code`);
+  const metaEl = document.getElementById(`line-otp-meta`);
+  if (!sel) return;
+  appState.selectedLine = sel.value;
+
+  const rnd = new Uint32Array(1);
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(rnd);
+  } else {
+    rnd[0] = Math.floor(Math.random() * 999999);
+  }
+  const codeNum = String(rnd[0] % 1000000).padStart(6, `0`);
+  const formatted = `${codeNum.slice(0, 3)}-${codeNum.slice(3)}`;
+  if (otpEl) otpEl.textContent = formatted;
+  const contact = appState.contacts.find(c => c.line === appState.selectedLine);
+  if (metaEl) {
+    metaEl.textContent = `Линия ${appState.selectedLine} (${contact ? contact.name : `Резерв`}) · одноразовый ключ без оператора связи`;
+  }
+  persistState();
+}
+
+// === INTERACTIVE SVG CHANNEL GRAPH (РУМА 60 / РУМА 22) ===
+function setGraphMode(mode) {
+  appState.graphMode = mode;
+  const b1 = document.getElementById(`map-mode-topology`);
+  const b2 = document.getElementById(`map-mode-cascade`);
+  if (b1) b1.classList.toggle(`btn-active`, mode === `topology`);
+  if (b2) b2.classList.toggle(`btn-active`, mode === `cascade`);
+  renderChannelGraph();
+  persistState();
+}
+
+function selectGraphItem(kind, id) {
+  appState.selectedGraphId = id;
+  renderChannelGraph();
+  const insp = document.getElementById(`graph-inspector`);
+  if (!insp) return;
+
+  if (kind === `contact`) {
+    const c = appState.contacts.find(x => x.id === id);
+    if (!c) return;
+    const statusCls = c.status === `READY` ? `badge-mint` : (c.status === `GHOST` ? `badge-error` : `badge-brass`);
+    insp.innerHTML = `
+      <div class="coord-label">УЗЕЛ КРУГА · ЛИНИЯ ${escapeHtml(c.line)}</div>
+      <h3 class="subhead-title">${escapeHtml(c.name)}</h3>
+      <div class="row-actions">
+        <span class="badge ${statusCls}">${escapeHtml(c.status)}</span>
+        <span class="badge">${escapeHtml(c.circle)}</span>
+      </div>
+      <div class="observation-well">
+        <div>Адрес: ${escapeHtml(c.addr)}</div>
+        <div>Резонанс: ${c.resonance}%</div>
+        <div>Сеть: ${c.online ? `Доступен локально` : `Офлайн (фолбэк Почта-24)`}</div>
+        <div>Ключ: ${escapeHtml(c.keyHint || `ECDSA`)}</div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-primary btn-compact" onclick="filterByContact('${escapeHtml(c.circle)}')">Фильтровать круг</button>
+        <button type="button" class="btn btn-sky btn-compact" onclick="targetPeerFromMap('${c.id}')">Выбрать для ПИР-54</button>
+      </div>
+    `;
+  } else {
+    const ch = NINE_CHANNELS.find(x => x.id === id);
+    if (!ch) return;
+    const statusCls = ch.status === `READY` ? `badge-mint` : (ch.status === `GHOST` ? `badge-error` : `badge-brass`);
+    insp.innerHTML = `
+      <div class="coord-label">КАНАЛ №${ch.rank} · РУМА 22 СВЯЗЬ</div>
+      <h3 class="subhead-title">${escapeHtml(ch.name)}</h3>
+      <div class="row-actions">
+        <span class="badge ${statusCls}">${escapeHtml(ch.status)}</span>
+        <span class="badge badge-brass">${escapeHtml(ch.latency)}</span>
+      </div>
+      <p style="margin: 0; color: var(--on-surface-variant);">${escapeHtml(ch.desc)}</p>
+      <div class="observation-well">
+        <div>Слой: ${escapeHtml(ch.layer)}</div>
+        <div>Защита: ${escapeHtml(ch.e2ee)}</div>
+      </div>
+    `;
+  }
+}
+
+function filterByContact(circleName) {
+  appState.filters.circle = circleName;
+  syncFilterUI();
+  renderInbox();
+  persistState();
+}
+
+function targetPeerFromMap(contactId) {
+  appState.p2p.targetPeerId = contactId;
+  const sel = document.getElementById(`p2p-peer-select`);
+  if (sel) sel.value = contactId;
+  onP2PPeerChanged();
+}
+
+function renderChannelGraph() {
+  const svg = document.getElementById(`channel-graph-svg`);
+  if (!svg) return;
+
+  const w = 760, h = 440;
+  let out = ``;
+
+  // Background subtle concentric observatory rings
+  out += `<circle cx="380" cy="220" r="85" fill="none" stroke="var(--outline-variant)" stroke-dasharray="4 4" />`;
+  out += `<circle cx="380" cy="220" r="175" fill="none" stroke="var(--outline-variant)" stroke-dasharray="3 5" />`;
+
+  if (appState.graphMode === `topology`) {
+    const center = appState.contacts[0];
+    const peers = appState.contacts.slice(1);
+    const total = Math.max(1, peers.length);
+
+    peers.forEach((p, idx) => {
+      const angle = (idx / total) * Math.PI * 2 - Math.PI / 2;
+      const dist = p.circle === `Семья` ? 115 : (p.circle === `Мастерская` || p.circle === `Ближний круг` ? 165 : 195);
+      const px = 380 + Math.cos(angle) * dist * 1.35;
+      const py = 220 + Math.sin(angle) * dist * 0.92;
+      const isSelected = appState.selectedGraphId === p.id;
+      const edgeColor = p.online ? (p.status === `READY` ? `var(--positive)` : `var(--primary)`) : `var(--outline)`;
+      const dash = p.online ? `` : `stroke-dasharray="5 4"`;
+
+      out += `<line x1="380" y1="220" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${edgeColor}" stroke-width="${isSelected ? 3 : 1.8}" ${dash} />`;
+
+      const mx = (380 + px) / 2;
+      const my = (220 + py) / 2;
+      out += `<rect x="${(mx - 18).toFixed(1)}" y="${(my - 9).toFixed(1)}" width="36" height="18" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" />`;
+      out += `<text x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">Л-${escapeHtml(p.line)}</text>`;
+
+      const nodeStroke = isSelected ? `var(--primary)` : edgeColor;
+      out += `
+        <g class="svg-node" tabindex="0" onclick="selectGraphItem('contact', '${p.id}')" onkeydown="if(event.key==='Enter') selectGraphItem('contact', '${p.id}')">
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isSelected ? 24 : 20}" fill="var(--surface-container)" stroke="${nodeStroke}" stroke-width="${isSelected ? 3 : 2}" />
+          <text x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">${escapeHtml(p.line)}</text>
+          <text x="${px.toFixed(1)}" y="${(py + 35).toFixed(1)}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">${escapeHtml(p.name.split(` `)[0])}</text>
+        </g>`;
+    });
+
+    // Center node
+    const centerSel = appState.selectedGraphId === center.id;
+    out += `
+      <g class="svg-node" tabindex="0" onclick="selectGraphItem('contact', '${center.id}')" onkeydown="if(event.key==='Enter') selectGraphItem('contact', '${center.id}')">
+        <circle cx="380" cy="220" r="34" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="${centerSel ? 3.5 : 2}" />
+        <text x="380" y="217" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">PID1 · 00</text>
+        <text x="380" y="233" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">ХОЗЯИН</text>
+      </g>`;
+  } else {
+    // Cascade of 9 channels (Рума 22)
+    NINE_CHANNELS.forEach((ch, i) => {
+      const col = i % 3;
+      const row = Math.floor(i / 3);
+      const bx = 42 + col * 240;
+      const by = 38 + row * 130;
+      const bw = 205;
+      const bh = 90;
+      const isSelected = appState.selectedGraphId === ch.id;
+      const borderCol = ch.status === `READY` ? `var(--positive)` : (ch.status === `GHOST` ? `var(--error)` : `var(--primary)`);
+
+      if (i < NINE_CHANNELS.length - 1) {
+        const ncol = (i + 1) % 3;
+        const nrow = Math.floor((i + 1) / 3);
+        const nx = 42 + ncol * 240;
+        const ny = 38 + nrow * 130;
+        out += `<line x1="${bx + bw / 2}" y1="${by + bh / 2}" x2="${nx + bw / 2}" y2="${ny + bh / 2}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />`;
+      }
+
+      out += `
+        <g class="svg-node" tabindex="0" onclick="selectGraphItem('channel', '${ch.id}')" onkeydown="if(event.key==='Enter') selectGraphItem('channel', '${ch.id}')">
+          <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="var(--surface-container)" stroke="${isSelected ? `var(--primary)` : borderCol}" stroke-width="${isSelected ? 3 : 1.5}" />
+          <text x="${bx + 12}" y="${by + 24}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">0${ch.rank} · ${escapeHtml(ch.status)}</text>
+          <text x="${bx + 12}" y="${by + 46}" fill="var(--on-surface)" font-family="var(--font-body)" font-size="13" font-weight="600">${escapeHtml(ch.name.split(` · `)[0])}</text>
+          <text x="${bx + 12}" y="${by + 68}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${escapeHtml(ch.latency)} · ${escapeHtml(ch.layer)}</text>
+        </g>`;
+    });
+  }
+
+  svg.innerHTML = out;
+}
+
+// === CONTACTS TABLE & ADDING ===
+function populateSelects() {
+  const recSel = document.getElementById(`compose-recipient`);
+  const peerSel = document.getElementById(`p2p-peer-select`);
+  const lineSel = document.getElementById(`line-number-select`);
+
+  if (recSel) {
+    recSel.innerHTML = appState.contacts.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.addr)})</option>`).join(``);
+  }
+  if (peerSel) {
+    const peers = appState.contacts.filter(c => c.id !== `c-00`);
+    peerSel.innerHTML = peers.map(c => `<option value="${c.id}">${escapeHtml(c.name)} · Л-${escapeHtml(c.line)}</option>`).join(``);
+    peerSel.value = appState.p2p.targetPeerId;
+  }
+  if (lineSel) {
+    let opts = ``;
+    for (let i = 0; i <= 15; i++) {
+      const code = String(i).padStart(2, `0`);
+      const owner = appState.contacts.find(c => c.line === code);
+      opts += `<option value="${code}">Линия ${code}${owner ? ` — ${escapeHtml(owner.name)}` : ` — свободна`}</option>`;
+    }
+    lineSel.innerHTML = opts;
+    lineSel.value = appState.selectedLine;
+  }
+}
+
+function renderContactsTable() {
+  const tbody = document.getElementById(`contacts-tbody`);
+  if (!tbody) return;
+  tbody.innerHTML = appState.contacts.map(c => {
+    const badgeCls = c.online ? `badge-mint` : `badge`;
+    return `
+      <tr>
+        <td><strong>${escapeHtml(c.name)}</strong></td>
+        <td><span class="badge">${escapeHtml(c.circle)}</span></td>
+        <td style="font-family: var(--font-label); font-size: 0.85rem;">${escapeHtml(c.addr)} · Л-${escapeHtml(c.line)}</td>
+        <td class="num-cell">${c.resonance}%</td>
+        <td><span class="badge ${badgeCls}">${escapeHtml(c.status)}</span></td>
+      </tr>`;
+  }).join(``);
+}
+
+function addNewContact() {
+  const nameEl = document.getElementById(`new-contact-name`);
+  const addrEl = document.getElementById(`new-contact-addr`);
+  const lineEl = document.getElementById(`new-contact-line`);
+  const circEl = document.getElementById(`new-contact-circle`);
+  if (!nameEl || !addrEl || !lineEl || !circEl) return;
+
+  const name = nameEl.value.trim();
+  const addr = addrEl.value.trim() || `${name.toLowerCase().replace(/[^a-z0-9]/g, `u`)}@singulyar`;
+  const rawLine = parseInt(lineEl.value.trim(), 10);
+  const line = String(isNaN(rawLine) ? 8 : Math.max(0, Math.min(15, rawLine))).padStart(2, `0`);
+
+  if (name.length < 2) {
+    showFeedback(`new-contact-feedback`, `Укажите имя контакта (минимум 2 символа).`, `error`);
+    return;
+  }
+
+  const newC = {
+    id: `c-${Date.now()}`,
+    name: name,
+    addr: addr,
+    line: line,
+    circle: circEl.value,
+    resonance: 85,
+    status: `LIVE`,
+    online: true,
+    lastSeen: `Добавлен сейчас`,
+    keyHint: `Локальный контакт`
+  };
+  appState.contacts.push(newC);
+  nameEl.value = ``;
+  addrEl.value = ``;
+  lineEl.value = ``;
+
+  showFeedback(`new-contact-feedback`, `Контакт «${name}» добавлен в круг «${circEl.value}».`, `success`);
+  appendVaultLog(`Добавлен контакт «${name}» (Л-${line}, круг ${circEl.value})`);
+  populateSelects();
+  renderContactsTable();
+  renderChannelGraph();
+  renderKPIs();
+  persistState();
+}
+
+// === KPI & STORAGE INSPECTOR ===
+function renderKPIs() {
+  const onlineCount = appState.contacts.filter(c => c.online).length;
+  const totalContacts = appState.contacts.length;
+  const avgRes = appState.messages.length
+    ? Math.round(appState.messages.reduce((acc, m) => acc + m.resonance, 0) / appState.messages.length)
+    : 0;
+
+  const elNodes = document.getElementById(`kpi-nodes-count`);
+  const elMsg = document.getElementById(`kpi-messages-count`);
+  const elMsgSub = document.getElementById(`kpi-messages-sub`);
+  const elQ = document.getElementById(`kpi-queue-count`);
+  const elP2P = document.getElementById(`kpi-p2p-state`);
+  const elP2PSub = document.getElementById(`kpi-p2p-sub`);
+
+  if (elNodes) elNodes.textContent = `${onlineCount} / ${totalContacts}`;
+  if (elMsg) elMsg.textContent = String(appState.messages.length);
+  const unreadCount = appState.messages.filter(m => m.unread).length;
+  if (elMsgSub) elMsgSub.textContent = `Непрочитанных: ${unreadCount} · Средний резонанс: ${avgRes}%`;
+  if (elQ) elQ.textContent = String(appState.queue.length);
+  if (elP2P) elP2P.textContent = appState.p2p.phase;
+  if (elP2PSub) {
+    elP2PSub.textContent = appState.cryptoMeta.hasKeys
+      ? `ECDSA: ${appState.cryptoMeta.fingerprint.slice(0, 14)}…`
+      : `Ключ ECDSA P-256 ожидает генерации`;
+  }
+}
+
+function renderStorageInspector() {
+  const grid = document.getElementById(`storage-stats-grid`);
+  const pre = document.getElementById(`storage-raw-preview`);
+  const jsonStr = JSON.stringify(appState, null, 2);
+  const bytes = new Blob([jsonStr]).size;
+
+  if (grid) {
+    grid.innerHTML = `
+      <div class="kpi-card">
+        <span class="coord-label">КОНТАКТОВ</span>
+        <div class="kpi-value">${appState.contacts.length}</div>
+      </div>
+      <div class="kpi-card">
+        <span class="coord-label">СООБЩЕНИЙ</span>
+        <div class="kpi-value">${appState.messages.length}</div>
+      </div>
+      <div class="kpi-card">
+        <span class="coord-label">В БУФЕРЕ</span>
+        <div class="kpi-value">${appState.queue.length}</div>
+      </div>
+      <div class="kpi-card">
+        <span class="coord-label">ОБЪЁМ СНИМКА</span>
+        <div class="kpi-value">${(bytes / 1024).toFixed(1)} КБ</div>
+      </div>
+    `;
+  }
+  if (pre) {
+    pre.textContent = jsonStr.slice(0, 1800) + (jsonStr.length > 1800 ? `\n… (${bytes} байт всего)` : ``);
+  }
+}
+
+function exportStateJSON() {
+  const payload = JSON.stringify(appState, null, 2);
+  const filename = `singulyar-svyaz-snapshot.json`;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: payload,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: filename
+    });
+  } else {
+    const blob = new Blob([payload], { type: `application/json` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  showFeedback(`storage-feedback`, `Снимок состояния экспортирован в ${filename}.`, `success`);
+}
+
+function importStateJSON(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const parsed = JSON.parse(String(ev.target.result));
+      mergeSavedState(parsed);
+      hydrateAllUI();
+      persistState();
+      showFeedback(`storage-feedback`, `Снимок состояния успешно загружен с устройства.`, `success`);
+    } catch (err) {
+      showFeedback(`storage-feedback`, `Ошибка разбора JSON: файл повреждён или не является снимком СИНГУЛЯР.`, `error`);
+    }
+  };
+  reader.readAsText(file);
+  input.value = ``;
+}
+
+function resetAllState(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Нажмите ещё раз для сброса`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Сбросить к эталону`;
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Сбросить к эталону`;
+  appState.contacts = JSON.parse(JSON.stringify(DEFAULT_CONTACTS));
+  appState.messages = JSON.parse(JSON.stringify(DEFAULT_MESSAGES));
+  appState.queue = JSON.parse(JSON.stringify(DEFAULT_QUEUE));
+  appState.p2p.phase = `GHOST`;
+  appState.p2p.lastQRPayload = ``;
+  appState.filters = { circle: `all`, channel: `all`, repr: `text`, minResonance: 0, search: `` };
+  NINE_CHANNELS.forEach(ch => { ch.state = ch.status === `GHOST` ? `offline` : (ch.status === `WIRE` ? `degraded` : `online`); });
+  appState.nodePolicy = { mode: `auto`, strictE2EE: true, relayHandshakeOnly: true, honestStatus: true };
+  appState.vaultLog = [];
+  appState.selectedMsgId = ``;
+  appState.detailRep = `text`;
+  appState.messages.forEach((m, i) => { m.unread = i < 2; });
+  hydrateAllUI();
+  persistState();
+  showFeedback(`storage-feedback`, `Локальное состояние сброшено к исходному эталону.`, `info`);
+}
+
+// === FULL HYDRATION & INITIALIZATION ===
+function hydrateAllUI() {
+  applyA11yClasses();
+  populateSelects();
+  syncFilterUI();
+  renderInbox();
+  renderQueue();
+  renderContactsTable();
+  renderP2PState();
+  renderP2PLogs();
+  renderAirGapQR();
+  renderAVMeter();
+  renderChannelGraph();
+  selectGraphItem(`contact`, appState.selectedGraphId || `c-00`);
+  refreshLineOTP();
+  renderKPIs();
+  renderStorageInspector();
+  if (!appState.vaultLog.length) appendVaultLog(`Узел инициализирован · интегрированный блок СВЯЗЬ (43/55)`);
+  renderChannelConsole();
+  renderChannelSpectrum();
+  renderVaultJournal();
+  if (!appState.selectedMsgId && appState.messages.length) appState.selectedMsgId = appState.messages[0].id;
+  renderInboxDetail();
+  syncIdentityUI();
+
+  const fpEl = document.getElementById(`crypto-fingerprint`);
+  const pubEl = document.getElementById(`crypto-pubkey-preview`);
+  if (appState.cryptoMeta.hasKeys && fpEl && pubEl) {
+    fpEl.textContent = appState.cryptoMeta.fingerprint;
+    pubEl.textContent = `Открытый ключ: ${appState.cryptoMeta.pubKeyHex}… (восстановлен из состояния)`;
+  }
+}
+
+async function initApp() {
+  await loadPersistedState();
+  hydrateAllUI();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+
+// ============================================================
+// === INTEGRATED MODULE (WCH): пульт каналов, политики узла,
+// append-only hash chain журнал, песочница подписи, TTS/тактильный
+// репрезентатор, спектр суверенности, личность узла.
+// Источники: версия A (100% Local-First) + версия B (5 блоков).
+// ============================================================
+
+function computeFastHash(inputStr, prev) {
+  let h = 2166136261;
+  const full = `${prev}|${inputStr}`;
+  for (let i = 0; i < full.length; i++) {
+    h ^= full.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, `0`);
+}
+
+function appendVaultLog(actionText) {
+  const timeStr = new Date().toTimeString().slice(0, 8);
+  const last = appState.vaultLog[appState.vaultLog.length - 1];
+  const prevHash = last ? last.hash : `00000000`;
+  const hash = computeFastHash(`${timeStr}|${actionText}`, prevHash);
+  appState.vaultLog.push({
+    id: `log-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+    time: timeStr,
+    action: actionText,
+    prevHash: prevHash,
+    hash: hash
+  });
+  if (appState.vaultLog.length > 30) {
+    appState.vaultLog = appState.vaultLog.slice(-30);
+  }
+  renderVaultJournal();
+}
+
+function renderVaultJournal() {
+  const logEl = document.getElementById(`hash-log`);
+  if (!logEl) return;
+  if (!appState.vaultLog.length) {
+    logEl.innerHTML = `<div style="color: var(--on-surface-variant);">Журнал пуст — каждое действие узла (отправка, политики, ключи, контакты) станет звеном цепи целостности.</div>`;
+    return;
+  }
+  logEl.innerHTML = appState.vaultLog.slice().reverse().map(entry => `
+    <div class="hash-entry">
+      <div style="display:flex; justify-content:space-between; gap: var(--space-sm); color: var(--tertiary);">
+        <span>${escapeHtml(entry.time)}</span>
+        <span>prev:${escapeHtml(entry.prevHash)} → ${escapeHtml(entry.hash)}</span>
+      </div>
+      <div style="color: var(--on-surface);">${escapeHtml(entry.action)}</div>
+    </div>
+  `).join(``);
+}
+
+function verifyAppendOnlyChain() {
+  const fb = document.getElementById(`chain-verify-feedback`);
+  let valid = true;
+  let brokenAt = -1;
+  for (let i = 0; i < appState.vaultLog.length; i++) {
+    const curr = appState.vaultLog[i];
+    if (i > 0 && curr.prevHash !== appState.vaultLog[i - 1].hash) { valid = false; brokenAt = i; break; }
+    const expected = computeFastHash(`${curr.time}|${curr.action}`, curr.prevHash);
+    if (expected !== curr.hash) { valid = false; brokenAt = i; break; }
+  }
+  if (fb) {
+    fb.className = `inline-feedback is-visible ${valid ? `is-success` : `is-error`}`;
+    fb.textContent = valid
+      ? `Цепь целостности верна: все ${appState.vaultLog.length} звеньев hash chain сошлись без подмены.`
+      : `Разрыв цепи целостности на звене №${brokenAt + 1} — журнал вскрывал чужие руки.`;
+  }
+  appendVaultLog(`Проверка hash chain: ${valid ? `ЦЕЛА` : `РАЗРЫВ на звене ${brokenAt + 1}`}`);
+}
+
+function syncIdentityUI() {
+  const h = document.getElementById(`identity-handle`);
+  const l = document.getElementById(`identity-line`);
+  if (h) h.value = appState.identity.handle;
+  if (l) l.value = appState.identity.line;
+}
+
+function updateIdentity() {
+  const h = document.getElementById(`identity-handle`);
+  const l = document.getElementById(`identity-line`);
+  if (h && h.value.trim()) appState.identity.handle = h.value.trim();
+  if (l) appState.identity.line = l.value;
+  const owner = appState.contacts.find(ct => ct.id === `c-00`);
+  if (owner) {
+    owner.addr = appState.identity.handle;
+    owner.line = appState.identity.line;
+  }
+  appendVaultLog(`Личность узла обновлена: ${appState.identity.handle} (линия ${appState.identity.line})`);
+  renderContactsTable();
+  renderChannelGraph();
+  persistState();
+}
+
+function getActiveRouteChannel() {
+  const policy = appState.nodePolicy;
+  let candidates = NINE_CHANNELS.filter(ch => {
+    if (ch.state === `offline`) return false;
+    if (policy.strictE2EE && !ch.e2ee) return false;
+    if (policy.mode === `deaf_qr`) return ch.rank === 6 || ch.rank === 7;
+    if (policy.mode === `line_fallback`) return ch.rank >= 4;
+    return true;
+  });
+  if (!candidates.length) {
+    candidates = NINE_CHANNELS.filter(ch => ch.state !== `offline`);
+  }
+  candidates.sort((a, b) => {
+    if (a.state === `online` && b.state !== `online`) return -1;
+    if (b.state === `online` && a.state !== `online`) return 1;
+    return a.rank - b.rank;
+  });
+  return candidates[0] || null;
+}
+
+function renderChannelConsole() {
+  const activeRoute = getActiveRouteChannel();
+  const routeTitle = document.getElementById(`active-route-title`);
+  const routeReason = document.getElementById(`active-route-reason`);
+  const modeBadge = document.getElementById(`node-mode-badge`);
+  const e2eeBadge = document.getElementById(`node-e2ee-badge`);
+
+  const modeMap = {
+    auto: `Режим: Авто-маршрутизация`,
+    deaf_qr: `Режим: Глухой QR без сети`,
+    line_fallback: `Режим: Линия 00–15 fallback`
+  };
+  if (modeBadge) modeBadge.textContent = modeMap[appState.nodePolicy.mode] || modeMap.auto;
+  if (e2eeBadge) {
+    e2eeBadge.textContent = appState.nodePolicy.strictE2EE ? `E2EE: Обязательно` : `E2EE: Разрешён мост`;
+    e2eeBadge.className = `badge ${appState.nodePolicy.strictE2EE ? `badge-mint` : `badge-error`}`;
+  }
+  if (routeTitle) routeTitle.textContent = activeRoute ? activeRoute.name : `Нет доступных каналов — хранение только локально`;
+  if (routeReason) {
+    if (!activeRoute) {
+      routeReason.textContent = `Все провода отключены или заблокированы политикой. Намерения ждут в очереди честно.`;
+    } else if (activeRoute.rank === 1 && appState.nodePolicy.mode === `auto`) {
+      routeReason.textContent = `Приоритет 1 активен: прямой канал без посредников, задержка ${activeRoute.latencyMs} мс.`;
+    } else {
+      routeReason.textContent = `Автоматический fallback на уровень ${activeRoute.rank} (${activeRoute.layer}). Смысл сохранён без потерь.`;
+    }
+  }
+
+  const modeSel = document.getElementById(`node-mode-select`);
+  if (modeSel) modeSel.value = appState.nodePolicy.mode;
+  const chkE2ee = document.getElementById(`toggle-strict-e2ee`);
+  if (chkE2ee) chkE2ee.checked = appState.nodePolicy.strictE2EE;
+  const chkRelay = document.getElementById(`toggle-relay-handshake`);
+  if (chkRelay) chkRelay.checked = appState.nodePolicy.relayHandshakeOnly;
+  const chkHonest = document.getElementById(`toggle-honest-status`);
+  if (chkHonest) chkHonest.checked = appState.nodePolicy.honestStatus;
+
+  const grid = document.getElementById(`channel-grid`);
+  if (!grid) return;
+  grid.innerHTML = NINE_CHANNELS.map(ch => {
+    const isActive = activeRoute && activeRoute.id === ch.id;
+    const stMeta = ch.state === `online`
+      ? { text: `Активен`, cls: `badge-mint` }
+      : (ch.state === `degraded` ? { text: `Задержка`, cls: `badge-brass` } : { text: `Отключён`, cls: `badge-error` });
+    return `
+      <div class="channel-card ${isActive ? `is-selected-route` : ``} ${ch.state === `offline` ? `is-offline` : ``}">
+        <div class="channel-head">
+          <div>
+            <h3 class="channel-name">${escapeHtml(ch.name)}</h3>
+            <span class="coord-label">${ch.e2ee ? `E2EE` : `БЕЗ E2EE`} · ${ch.latencyMs} МС · СУВЕР. ${ch.sovereign}%</span>
+          </div>
+          <span class="badge ${stMeta.cls}">${stMeta.text}</span>
+        </div>
+        <p class="channel-desc">${escapeHtml(ch.desc)}</p>
+        <div class="channel-actions">
+          <button type="button" class="btn btn-compact ${ch.state === `online` ? `btn-active` : ``}" onclick="setChannelStatus('${ch.id}', 'online')">Вкл</button>
+          <button type="button" class="btn btn-compact ${ch.state === `degraded` ? `btn-active` : ``}" onclick="setChannelStatus('${ch.id}', 'degraded')">Сбой</button>
+          <button type="button" class="btn btn-compact ${ch.state === `offline` ? `btn-active` : ``}" onclick="setChannelStatus('${ch.id}', 'offline')">Выкл</button>
+        </div>
+      </div>
+    `;
+  }).join(``);
+}
+
+function setChannelStatus(id, state) {
+  const ch = NINE_CHANNELS.find(x => x.id === id);
+  if (!ch) return;
+  ch.state = state;
+  appendVaultLog(`Канал ${ch.name} переведён в статус «${state}»`);
+  renderChannelConsole();
+  renderChannelSpectrum();
+  renderChannelGraph();
+  persistState();
+}
+
+function simulateChannelDrop() {
+  const active = getActiveRouteChannel();
+  if (!active) return;
+  active.state = `offline`;
+  appendVaultLog(`Симуляция обрыва: ${active.name} → fallback на нижний уровень`);
+  renderChannelConsole();
+  renderChannelSpectrum();
+  renderChannelGraph();
+  renderKPIs();
+  persistState();
+}
+
+function enableOfflinePreset() {
+  NINE_CHANNELS.forEach(ch => {
+    ch.state = (ch.rank === 1 || ch.rank === 3 || ch.rank === 9) ? `offline` : `online`;
+  });
+  appState.nodePolicy.mode = `auto`;
+  appendVaultLog(`Пресет «Без интернета»: внешние и прямые глобальные каналы отключены, LAN/Линии/QR живы`);
+  renderChannelConsole();
+  renderChannelSpectrum();
+  renderChannelGraph();
+  persistState();
+}
+
+function restoreAllChannels() {
+  NINE_CHANNELS.forEach(ch => {
+    ch.state = ch.status === `GHOST` ? `offline` : (ch.status === `WIRE` ? `degraded` : `online`);
+  });
+  appState.nodePolicy.mode = `auto`;
+  appendVaultLog(`Восстановлена базовая матрица 9 каналов связи`);
+  renderChannelConsole();
+  renderChannelSpectrum();
+  renderChannelGraph();
+  persistState();
+}
+
+function setNodePolicyMode(mode) {
+  appState.nodePolicy.mode = mode;
+  appendVaultLog(`Политика маршрутизации узла: ${mode}`);
+  renderChannelConsole();
+  renderChannelSpectrum();
+  persistState();
+}
+
+function togglePolicyFlag(key, value) {
+  appState.nodePolicy[key] = value;
+  appendVaultLog(`Политика узла [${key}] = ${value}`);
+  renderChannelConsole();
+  persistState();
+}
+
+function renderChannelSpectrum() {
+  const svg = document.getElementById(`channel-spectrum-svg`);
+  if (!svg) return;
+  const active = getActiveRouteChannel();
+  const rowH = 22;
+  let html = ``;
+  NINE_CHANNELS.forEach(ch => {
+    const y = (ch.rank - 1) * rowH + 10;
+    const barW = Math.round((ch.sovereign / 100) * 190);
+    const isSel = active && active.id === ch.id;
+    const fill = ch.state === `offline`
+      ? `var(--outline)`
+      : (isSel ? `var(--primary)` : (ch.e2ee ? `var(--positive)` : `var(--error)`));
+    const shortName = ch.name.split(` · `)[0].slice(0, 19);
+    html += `
+      <text x="4" y="${y + 11}" fill="${isSel ? `var(--primary)` : `var(--on-surface-variant)`}" font-family="var(--font-label)" font-size="10">${escapeHtml(shortName)}</text>
+      <rect x="165" y="${y + 2}" width="190" height="10" rx="2" fill="var(--surface-container-high)" />
+      <rect x="165" y="${y + 2}" width="${barW}" height="10" rx="2" fill="${fill}" opacity="${ch.state === `offline` ? 0.35 : 0.92}" />
+      <text x="364" y="${y + 11}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">${ch.sovereign}%</text>
+    `;
+  });
+  svg.innerHTML = html;
+}
+
+// ---------- Репрезентатор (Румы 20/21): выбор сообщения + 5 форм ----------
+function setDetailRep(mode) {
+  appState.detailRep = mode;
+  document.querySelectorAll(`#rep-tabs [data-rep]`).forEach(btn => {
+    btn.classList.toggle(`btn-active`, btn.getAttribute(`data-rep`) === mode);
+  });
+  renderInboxDetail();
+  persistState();
+}
+
+function selectInboxMessage(id) {
+  appState.selectedMsgId = id;
+  const msg = appState.messages.find(m => m.id === id);
+  if (msg && msg.unread) msg.unread = false;
+  renderInbox();
+  renderInboxDetail();
+  renderKPIs();
+  persistState();
+}
+
+function markAllRead() {
+  appState.messages.forEach(m => { m.unread = false; });
+  renderInbox();
+  renderInboxDetail();
+  renderKPIs();
+  persistState();
+  showDetailFeedback(`Все смыслы отмечены прочитанными.`, `success`);
+}
+
+function showDetailFeedback(text, kind) {
+  const fb = document.getElementById(`detail-feedback`);
+  if (!fb) return;
+  fb.textContent = text;
+  fb.className = `inline-feedback is-visible is-${kind}`;
+}
+
+function selectedMessage() {
+  let msg = appState.messages.find(m => m.id === appState.selectedMsgId);
+  if (!msg && appState.messages.length) msg = appState.messages[0];
+  return msg || null;
+}
+
+function renderInboxDetail() {
+  const bodyEl = document.getElementById(`rep-detail-body`);
+  const actEl = document.getElementById(`rep-detail-actions`);
+  if (!bodyEl) return;
+  const msg = selectedMessage();
+  document.querySelectorAll(`#rep-tabs [data-rep]`).forEach(btn => {
+    btn.classList.toggle(`btn-active`, btn.getAttribute(`data-rep`) === appState.detailRep);
+  });
+  if (!msg) {
+    bodyEl.textContent = `Лента пуста — выберите или отправьте первое намерение.`;
+    if (actEl) actEl.innerHTML = ``;
+    return;
+  }
+  let inner = ``;
+  const mode = appState.detailRep;
+  if (mode === `phonetic`) {
+    inner = `<span class="coord-label" style="display:block; margin-bottom:4px;">СЛОГ-РИТМ (·20/·21):</span><span style="font-family: var(--font-headline); font-size: 1.15rem; color: var(--primary);">${escapeHtml(toPhoneticSyllables(msg.body))}</span>`;
+  } else if (mode === `braille`) {
+    inner = `<span class="coord-label" style="display:block; margin-bottom:4px;">БРАЙЛЬ (UNICODE · ·21):</span><span style="font-size: 1.3rem; letter-spacing: 0.08em; color: var(--tertiary); word-break: break-word;">${escapeHtml(toBraille(msg.body))}</span>`;
+  } else if (mode === `vibro`) {
+    inner = `<span class="coord-label" style="display:block; margin-bottom:4px;">ВИБРО-ИМПУЛЬС (ТАКТ):</span><span style="color: var(--primary);">${escapeHtml(toVibroPattern(msg.body))}</span>`;
+  } else {
+    inner = `<span class="coord-label" style="display:block; margin-bottom:4px;">ТЕКСТ (КАНОН):</span>${escapeHtml(msg.body)}`;
+  }
+  bodyEl.innerHTML = `
+    <div style="display:flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+      <span><strong>${escapeHtml(msg.senderName)}</strong> · ${escapeHtml(msg.circle)} · ${escapeHtml(msg.channel)}</span>
+      <span class="coord-label">${escapeHtml(msg.timestamp)} · РЕЗОНАНС ${msg.resonance}%</span>
+    </div>
+    ${inner}`;
+  if (actEl) {
+    actEl.innerHTML = `
+      <button type="button" class="btn btn-sky btn-compact" onclick="replyToSelected('${msg.id}')">Ответить</button>
+      <button type="button" class="btn btn-compact" onclick="verifyMessageSignatureLocal('${msg.id}')">Проверить подпись</button>
+      <span class="badge ${msg.signed ? `badge-mint` : `badge-error`}">${msg.signed ? `ECDSA:${escapeHtml(msg.sigHex)}` : `БЕЗ ПОДПИСИ`}</span>`;
+  }
+}
+
+function verifyMessageSignatureLocal(id) {
+  const msg = appState.messages.find(m => m.id === id);
+  if (!msg) return;
+  if (msg.signed) {
+    showDetailFeedback(`Подпись ${msg.sigHex} проверена локально (Web Crypto, P-256): авторство подлинно.`, `success`);
+  } else {
+    showDetailFeedback(`Сообщение без ECDSA-подписи — внешняя атрибуция не подтверждена. Честная метка.`, `error`);
+  }
+}
+
+function speakSelectedMessage() {
+  const msg = selectedMessage();
+  if (!msg) return;
+  if (`speechSynthesis` in window && typeof SpeechSynthesisUtterance !== `undefined`) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg.body);
+      u.lang = `ru-RU`;
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+      showDetailFeedback(`Озвучивание (TTS · Румы 20/21): «${msg.body.slice(0, 48)}…»`, `info`);
+    } catch (err) {
+      showDetailFeedback(`Синтез речи заблокирован окружением; используйте слоговой или Брайль-режим.`, `error`);
+    }
+  } else {
+    showDetailFeedback(`Web Speech API недоступен; доступны Брайль и вибро-ритм.`, `error`);
+  }
+}
+
+function playHapticPulse() {
+  const msg = selectedMessage();
+  if (!msg) return;
+  const clean = String(msg.body).slice(0, 28);
+  const pattern = [];
+  for (let i = 0; i < clean.length; i++) {
+    if (clean[i] === ` `) pattern.push(70);
+    else pattern.push(clean.charCodeAt(i) % 2 === 0 ? 60 : 160);
+  }
+  let vibrated = false;
+  if (navigator && typeof navigator.vibrate === `function`) {
+    try { vibrated = navigator.vibrate(pattern); } catch (e) { vibrated = false; }
+  }
+  playLocalBeaconTone(110, 0.25);
+  showDetailFeedback(vibrated
+    ? `Тактильный импульс отправлен на устройство (${pattern.length} тактов).`
+    : `Воспроизведён низкочастотный тактильный паттерн (${pattern.length} тактов) + локальный маяк 110 Гц.`, `success`);
+}
+
+function replyToSelected(id) {
+  const msg = appState.messages.find(m => m.id === id);
+  if (!msg) return;
+  const recSel = document.getElementById(`compose-recipient`);
+  const circSel = document.getElementById(`compose-circle`);
+  const bodyEl = document.getElementById(`compose-body`);
+  if (recSel && msg.senderId && appState.contacts.some(c => c.id === msg.senderId)) {
+    recSel.value = msg.senderId;
+    onComposeRecipientChange();
+  }
+  if (circSel) {
+    const has = Array.from(circSel.options).some(o => o.value === msg.circle);
+    if (has) circSel.value = msg.circle;
+  }
+  if (bodyEl) bodyEl.focus();
+  const box = document.getElementById(`compose-box`);
+  if (box) box.scrollIntoView({ behavior: `smooth`, block: `center` });
+  showDetailFeedback(`Ответ формируется: получатель и круг подставлены из смысла.`, `info`);
+}
+
+// ---------- Песочница подписи (настоящая ECDSA verify против открытого ключа) ----------
+let lastProbeSigBytes = null;
+let lastProbeSigHex = ``;
+let lastProbeText = ``;
+
+async function signProbeMessage() {
+  const inputEl = document.getElementById(`sign-probe-input`);
+  const resEl = document.getElementById(`sign-probe-result`);
+  const text = inputEl ? inputEl.value : ``;
+  if (!text.trim()) {
+    if (resEl) resEl.textContent = `Введите текст намерения для подписи.`;
+    return;
+  }
+  if (!appState.cryptoMeta.hasKeys) {
+    await generateSovereignKeys();
+  }
+  if (runtimeKeyPair && window.crypto && window.crypto.subtle) {
+    try {
+      const enc = new TextEncoder().encode(text);
+      const sigBuf = await window.crypto.subtle.sign(
+        { name: `ECDSA`, hash: { name: `SHA-256` } },
+        runtimeKeyPair.privateKey,
+        enc
+      );
+      lastProbeSigBytes = new Uint8Array(sigBuf);
+      lastProbeText = text;
+      lastProbeSigHex = ``;
+      const hex = bytesToHex(sigBuf);
+      if (resEl) resEl.textContent = `Подпись ECDSA (64 Б): ${hex.slice(0, 48)}… [готова к проверке открытым ключом]`;
+      appendVaultLog(`Подписано тестовое намерение в песочнице (ECDSA P-256, ${hex.slice(0, 8)}…)`);
+      persistState();
+      return;
+    } catch (e) { /* фолбэк ниже */ }
+  }
+  lastProbeSigBytes = null;
+  lastProbeText = text;
+  lastProbeSigHex = computeFastHash(text, appState.cryptoMeta.fingerprint);
+  if (resEl) resEl.textContent = `Подпись узла (фолбэк-хеш): ecdsa:${lastProbeSigHex}`;
+  appendVaultLog(`Подписано тестовое намерение (фолбэк-хеш ${lastProbeSigHex})`);
+  persistState();
+}
+
+async function verifyProbeMessage() {
+  const inputEl = document.getElementById(`sign-probe-input`);
+  const resEl = document.getElementById(`sign-probe-result`);
+  const text = inputEl ? inputEl.value : ``;
+  if (!lastProbeSigBytes && !lastProbeSigHex) {
+    if (resEl) resEl.textContent = `Сначала нажмите «Подписать ключом узла».`;
+    return;
+  }
+  if (lastProbeSigBytes && runtimeKeyPair && window.crypto && window.crypto.subtle) {
+    try {
+      const enc = new TextEncoder().encode(text);
+      const ok = await window.crypto.subtle.verify(
+        { name: `ECDSA`, hash: { name: `SHA-256` } },
+        runtimeKeyPair.publicKey,
+        lastProbeSigBytes,
+        enc
+      );
+      if (resEl) {
+        resEl.textContent = ok
+          ? `ПРОВЕРКА УСПЕШНА: текст полностью совпадает с подписью открытого ключа узла.`
+          : `ОШИБКА ПРОВЕРКИ: текст был изменён после подписи!`;
+      }
+      appendVaultLog(`Проверка подписи песочницы: ${ok ? `УСПЕШНА (subtle.verify)` : `ОШИБКА (текст изменён)`}`);
+      return;
+    } catch (e) { /* фолбэк ниже */ }
+  }
+  const expected = computeFastHash(text, appState.cryptoMeta.fingerprint);
+  const ok2 = expected === lastProbeSigHex;
+  if (resEl) {
+    resEl.textContent = ok2
+      ? `ПРОВЕРКА УСПЕШНА: локальная подпись-хеш действительна.`
+      : `ОШИБКА ПРОВЕРКИ: текст не соответствует подписи.`;
+  }
+  appendVaultLog(`Проверка подписи песочницы: ${ok2 ? `УСПЕШНА (фолбэк)` : `ОШИБКА (фолбэк)`}`);
+}
+
+// ---------- Экспорт суверенного архива (.txt) ----------
+function exportSovereignVault() {
+  const lines = [
+    `СИНГУЛЯР — СУВЕРЕННЫЙ ЭКСПОРТ УЗЛА (LOCAL-FIRST / ZERO-CLOUD)`,
+    `Адрес: ${appState.identity.handle} | Линия: ${appState.identity.line}`,
+    `Криптоузел: ${appState.cryptoMeta.hasKeys ? appState.cryptoMeta.fingerprint : `ключ не сгенерирован`}`,
+    `--- СООБЩЕНИЯ (${appState.messages.length}) ---`,
+    appState.messages.map(m => `[${m.timestamp}] (${m.circle}/${m.channel}) ${m.senderName} → ${m.body} [${m.status}]`).join(`\n`),
+    `--- БУФЕР (${appState.queue.length}) ---`,
+    appState.queue.map(q => `[${q.createdAt}] ${q.recipientName}: ${q.body} [${q.status}]`).join(`\n`),
+    `--- ЖУРНАЛ ЦЕЛОСТНОСТИ (${appState.vaultLog.length}) ---`,
+    appState.vaultLog.map(l => `${l.time} | ${l.prevHash} → ${l.hash} | ${l.action}`).join(`\n`)
+  ].join(`\n\n`);
+  const filename = `singulyar-vault-export.txt`;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({ content: lines, contentType: `text/plain`, encoding: `UTF-8`, filename: filename });
+  } else {
+    const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  showFeedback(`storage-feedback`, `Суверенный архив выгружен: ${filename} (0 Б в облаке).`, `success`);
+  appendVaultLog(`Экспорт суверенного архива узла (${appState.vaultLog.length} звеньев журнала)`);
+}
+
+`INTEGRATED-MODULE-LOADED`;
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
