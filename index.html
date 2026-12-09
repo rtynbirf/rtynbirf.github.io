@@ -257,7 +257,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:rgba(14,1
       </a>
     </div>
     <div class="stats reveal" data-d="3">
-      <span class="stat"><i style="--d:#8B5CF6"></i>91 PUBLIC REPOS</span>
+      <span class="stat" id="stat-repos" title="numbers.json · producer run"><i style="--d:#8B5CF6"></i>91 PUBLIC REPOS</span>
       <span class="stat"><i style="--d:#22D3EE"></i>17000+ COMMITS</span>
       <span class="stat"><i style="--d:#F59E0B"></i>665 TOOLS MAPPED</span>
       <span class="stat"><i style="--d:#E879F9"></i>71 SONGS OFFLINE</span>
@@ -607,6 +607,25 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:rgba(14,1
     }
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   for (var k = 0; k < els.length; k++) io.observe(els[k]);
+})();
+</script>
+<!-- WCH-02: приложение читает производителя numbers.json (wave3-numbers) — счётчик живой,
+     не хардкод. Продюсер недоступен → остаётся застывший хардкод: fallback over lies. -->
+<script>
+(function () {
+  "use strict";
+  var el = document.getElementById("stat-repos");
+  if (!el || typeof fetch !== "function") return;
+  fetch("numbers.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      var n = d && d.public && d.public.repos;
+      var at = d && d.generated_at ? String(d.generated_at).replace(/[^0-9TZ:.\-]/g, "") : "";
+      if (typeof n !== "number" || n <= 0) return; /* ноль подозрителен — ложь не рисуем */
+      el.innerHTML = '<i style="--d:#8B5CF6"></i>' + n + " PUBLIC REPOS";
+      el.title = "numbers.json · producer run " + (at || "unknown");
+    })
+    .catch(function () { /* тишина = хардкод остаётся честным fallback'ом */ });
 })();
 </script>
 </body>
