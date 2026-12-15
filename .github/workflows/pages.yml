@@ -19,6 +19,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # WCH-08 (issue #23): производитель wave3-numbers коммитит numbers.json встроенным
+  # GITHUB_TOKEN — его push не создаёт push-события, деплой не шёл, runtime отставал
+  # от HEAD (polimat-hub#146, раны 2026-12-06 и 2026-12-15). Замыкаем цепь сами.
+  workflow_run:
+    workflows: ["wave3-numbers"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -31,6 +38,8 @@ concurrency:
 
 jobs:
   deploy:
+    # страж workflow_run: деплоим только после успешного такта производителя
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
