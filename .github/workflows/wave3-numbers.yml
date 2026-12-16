@@ -4,6 +4,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # WCH-08 (issue #23): dispatch деплоя после такта производителя
 
 jobs:
   numbers:
@@ -28,3 +29,13 @@ jobs:
 
       - name: Гейт устаревших чисел (grep '25 реп' пуст)
         run: python3 scripts/gen_numbers.py --check-index index.html
+
+      - name: Замыкание цепи производитель→runtime (WCH-08, issue #23)
+        # push, сделанный GITHUB_TOKEN, не создаёт push-события — pages.yml сам
+        # не запускался, runtime отставал от HEAD (polimat-hub#146, раны
+        # 2026-12-06 и 2026-12-15). Деплоим штатным dispatch сразу после такта.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run pages.yml --ref main
+          echo "деплой dispatched — runtime догоняет производителя"
