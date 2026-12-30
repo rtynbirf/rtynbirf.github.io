@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-15T09:39:20Z",
+  "generated_at": "2026-12-28T08:26:01Z",
   "source": {
     "api": "https://api.github.com/users/rtynbirf",
     "catalog": null
   },
   "public": {
     "login": "rtynbirf",
-    "repos": 91
+    "repos": 93
   },
   "clusters": {},
   "notes": "(заполняется скриптом scripts/gen_numbers.py при каждом прогоне; clusters — при вложении catalog.json роя в сборку)"
